@@ -1,0 +1,965 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+
+% Figuras: pasta reports/figures do projeto (ou uma pasta figures/ ao lado deste arquivo)
+\graphicspath{{../../reports/figures/}{figures/}}
+
+% Marcador para pontos a conferir antes da entrega
+\newcommand{\pend}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+\title{Estabilidade de Padrões Comportamentais em Homicidas Seriais: Uma Análise de Agrupamento}
+
+\author{\IEEEauthorblockN{João Francisco Teles da Silva}
+\IEEEauthorblockA{\textit{Centro Federal de Educação Tecnológica de Minas Gerais}\\
+Divinópolis, Minas Gerais, Brasil \\
+joao.silva.05@aluno.cefetmg.br}
+}
+
+\maketitle
+
+\begin{abstract}
+Tipologias de homicidas seriais, como a distinção entre ofensores organizados
+e desorganizados, são amplamente difundidas, mas raramente replicadas com
+dados. Este trabalho investiga, por aprendizado não supervisionado, se
+comportamentos registrados na cena do crime formam agrupamentos estáveis entre
+homicidas seriais. Foram analisados 3.446 ofensores que atuaram sozinhos,
+extraídos de uma cópia anonimizada da Radford/FGCU Serial Killer Database,
+descritos por 17 variáveis de violência, tratamento do corpo e método de
+homicídio. Os grupos foram obtidos pelo método de Ward e pelo K-medoids sobre
+a distância de Gower e avaliados por comparação com dados embaralhados,
+\textit{bootstrap}, replicação entre períodos e regiões e análise de
+sensibilidade. A solução com sete grupos apresentou estrutura fraca, porém
+real (silhueta de 0,37, contra 0,04 nos dados embaralhados), concordância
+elevada entre os dois algoritmos (ARI de 0,82) e cinco grupos estáveis, que se
+reproduziram entre períodos (ARI de 0,66) e entre os Estados Unidos e os demais
+países (ARI de 0,60). Os grupos são definidos principalmente pelo método de
+homicídio e pela consistência no seu uso; os comportamentos expressivos não
+delimitam grupos, nem quando analisados isoladamente. Ainda assim, os grupos
+diferem quanto a características não usadas na sua formação, como o sexo do
+autor e o perfil das vítimas, e correspondem pouco às tipologias
+organizado/desorganizado (ARI de 0,03) e de motivação (ARI de 0,07).
+\end{abstract}
+
+\begin{IEEEkeywords}
+homicídio serial, perfil criminal, aprendizado não supervisionado, agrupamento, estabilidade de agrupamentos
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introdução}
+% (1) Grande área
+A análise comportamental de crimes violentos, campo associado à psicologia
+investigativa e à elaboração de perfis criminais, busca relacionar o que um
+ofensor faz durante o crime a características que auxiliem a investigação e a
+compreensão do fenômeno. No caso do homicídio serial, essa tarefa é
+dificultada pela raridade dos casos e pela diversidade das séries criminais,
+que variam quanto aos métodos empregados, ao perfil das vítimas, à violência
+praticada e ao tratamento dado aos corpos~\cite{dhaliwal2026,sorochinski2026}.
+Organizar essa diversidade em tipos comportamentais é, por isso, um objetivo
+recorrente da área.
+
+% (2) Soluções já trabalhadas e algoritmos
+As primeiras soluções foram tipologias construídas a partir de entrevistas e
+da experiência investigativa, das quais a mais difundida distingue ofensores
+organizados e desorganizados~\cite{ressler1988}. Trabalhos posteriores
+passaram a testar tipologias com métodos estatísticos multivariados:
+escalonamento multidimensional e análise de menor espaço~\cite{canter2004},
+análise de agrupamento hierárquica~\cite{taylor2012} e, mais recentemente,
+análise de classes latentes aplicada a homicídios sexuais e a homicidas em
+geral~\cite{georgoulis2024,khoshnood2020}. Também há aplicações de
+aprendizado de máquina supervisionado, que treinam classificadores para
+prever atributos do ofensor, como sua motivação, a partir de dados de
+séries conhecidas~\cite{ha2021}.
+
+% (3) Falha identificada
+Esses avanços, porém, não resolveram a questão central. Canter
+et~al.~\cite{canter2004} não encontraram conjuntos distintos de
+características que sustentassem a dicotomia organizado/desorganizado, e
+Taylor et~al.~\cite{taylor2012}, ao aplicarem análise de agrupamento, não
+encontraram apoio consistente para as categorias tradicionais. Revisões
+recentes apontam que as tipologias empíricas se baseiam em amostras pequenas
+e regionalmente concentradas, raramente são replicadas e diferem entre si
+quanto ao número de tipos~\cite{beauregard2025,sorochinski2026}. Além disso,
+abordagens supervisionadas dependem de rótulos derivados dessas mesmas
+tipologias, cuja validade está em discussão. Em síntese, obter grupos é
+simples; falta verificar se os grupos obtidos são estáveis, isto é, se
+reaparecem em outras amostras, períodos e regiões, e sob diferentes decisões
+de preparação dos dados.
+
+% (4) Proposta
+Diante disso, este trabalho investiga, por meio de aprendizado de máquina não
+supervisionado, se características comportamentais registradas na
+Radford/FGCU Serial Killer Database~\cite{aamodt2023} formam agrupamentos
+estáveis entre homicidas seriais. A unidade de análise é o ofensor e sua série
+criminal considerada em conjunto. As variáveis são selecionadas por critérios
+fixos de completude, prevalência e redundância; os agrupamentos são obtidos
+com dois algoritmos sobre uma medida de distância adequada a dados
+categóricos e avaliados por reamostragem, por comparações temporais e
+geográficas e por análise de sensibilidade. As classificações comportamentais
+já registradas na base não participam da formação dos grupos e são usadas
+apenas para comparação posterior. A contribuição pretendida é examinar não
+apenas quais agrupamentos podem ser obtidos, mas em que condições eles se
+reproduzem e quais comportamentos de fato os estruturam.
+
+% (5) Estrutura do artigo
+O restante do artigo está organizado da seguinte forma: a
+Seção~\ref{sec:relacionados} discute os trabalhos relacionados; a
+Seção~\ref{sec:metodos} descreve a base de dados, o pré-processamento, os
+algoritmos e o protocolo experimental; a Seção~\ref{sec:resultados} apresenta
+os resultados; a Seção~\ref{sec:discussao} os discute; e a
+Seção~\ref{sec:conclusoes} apresenta as conclusões.
+
+% =====================================================================
+\section{Trabalhos Relacionados}\label{sec:relacionados}
+
+\subsection{Tipologias e sua validação empírica}
+A tipologia organizado/desorganizado foi proposta a partir de entrevistas
+com 36 homicidas sexuais condenados~\cite{ressler1988}. Canter
+et~al.~\cite{canter2004} testaram-na com 100 séries de homicídio serial nos
+Estados Unidos, codificando 39 comportamentos de cena de crime e aplicando
+análise de menor espaço com o coeficiente de Jaccard. Os comportamentos
+``organizados'' foram comuns à maioria dos ofensores e não formaram um
+contraponto aos ``desorganizados'', o que levou os autores a propor que as
+séries se distinguem mais por subconjuntos de comportamentos desorganizados
+do que por dois tipos opostos. Taylor et~al.~\cite{taylor2012} adotaram uma
+abordagem de baixo para cima, aplicando análise de agrupamento a variáveis
+de cena de crime, e também não recuperaram as categorias tradicionais. Os dois
+estudos usam amostras de algumas centenas de casos ou menos e não avaliam se
+os grupos se mantêm em amostras independentes.
+
+Revisões recentes confirmam esse quadro. Beauregard e
+Chopin~\cite{beauregard2025} identificaram 19 tipologias empíricas de
+homicídio sexual publicadas em cerca de 25 anos, concentradas em poucos
+países e baseadas sobretudo em dados policiais. Categorias como sádica e
+raivosa reaparecem, mas o número de tipos varia entre estudos, e os autores
+recomendam tipologias validadas com fontes de dados mais amplas e com métodos
+de aprendizado de máquina. Dhaliwal et~al.~\cite{dhaliwal2026} chegam a
+conclusão semelhante para o homicídio serial: classificações rígidas não
+capturam a variabilidade dos casos. Sorochinski e
+Gupta~\cite{sorochinski2026} apontam como limitações metodológicas
+recorrentes as amostras pequenas, o viés de casos solucionados, a dependência
+de dados secundários e a dificuldade de padronizar variáveis comportamentais.
+
+\subsection{Modelos de classes latentes}
+A análise de classes latentes (LCA) tornou-se a técnica mais usada em
+tipologias recentes. Georgoulis et~al.~\cite{georgoulis2024} aplicaram LCA a
+nove variáveis de estilo de vida da vítima em 662 homicídios sexuais
+solucionados e identificaram três tipos de vítima, validados pela associação
+com diferentes fases do crime. Khoshnood et~al.~\cite{khoshnood2020}
+aplicaram LCA a 14.466 autores de homicídio na Suécia, usando antecedentes
+criminais, abuso de substâncias e transtornos psiquiátricos, e obtiveram três
+classes. Esses estudos mostram que modelos probabilísticos produzem classes
+interpretáveis, mas validam a solução apenas na amostra em que foi estimada;
+nenhum deles avalia a estabilidade das classes sob reamostragem, entre
+períodos ou entre regiões. Além disso, não tratam especificamente de
+homicidas seriais.
+
+\subsection{Bases de homicidas seriais e aprendizado de máquina}
+A Radford/FGCU Serial Killer Database~\cite{aamodt2023} é uma das maiores
+bases públicas sobre homicidas seriais e é usada sobretudo em relatórios
+descritivos. Bases agregadas de séries conhecidas também apoiaram análises
+de tendência, como a de Yaksic et~al.~\cite{yaksic2019} sobre o declínio do
+homicídio serial desde o pico da década de 1980, e análises sequenciais,
+como o estudo de Marono et~al.~\cite{marono2020}, que aplicou
+análise de sequência comportamental a 233 homicidas seriais com histórico de
+abuso na infância e encontrou associações entre o tipo de abuso e
+comportamentos na cena do crime. Ha~\cite{ha2021} aplicou classificadores
+supervisionados para prever a motivação de homicidas seriais. Essa
+formulação supõe que as categorias de motivação sejam rótulos confiáveis, o
+que é justamente o ponto contestado pela literatura de
+tipologias~\cite{canter2004,taylor2012}. A mudança na incidência ao longo das
+décadas, relatada em~\cite{yaksic2019}, indica ainda que a composição da base
+varia no tempo, o que torna necessário verificar se padrões encontrados em um
+período se repetem em outro.
+
+\subsection{Posicionamento deste trabalho}
+Em comparação com os trabalhos discutidos, este trabalho se diferencia em
+quatro pontos. Primeiro, usa uma base com cerca de 4,9 mil homicidas seriais
+de abrangência internacional, muito maior que as amostras
+de~\cite{canter2004,taylor2012}. Segundo, não parte de rótulos: as
+classificações existentes (organizado/desorganizado e o código de motivação
+da base) são mantidas fora da formação dos grupos e usadas apenas como
+validação externa, o que evita a circularidade presente em abordagens
+supervisionadas~\cite{ha2021}. Terceiro, trata a estabilidade como resultado
+principal: os grupos são avaliados por \textit{bootstrap}, por replicação em
+metades da amostra, entre períodos, entre regiões e sob diferentes decisões
+de preparação dos dados, lacuna não abordada
+em~\cite{georgoulis2024,khoshnood2020,taylor2012}. Quarto, compara
+algoritmos de natureza diferente (hierárquico e baseado em protótipos) sobre
+os mesmos dados, permitindo distinguir estrutura presente nos dados de
+estrutura imposta pelo algoritmo.
+
+% =====================================================================
+\section{Materiais e Métodos}\label{sec:metodos}
+
+A Fig.~\ref{fig:fluxo} resume as etapas da metodologia, detalhadas nas
+subseções seguintes.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  node distance=2.6mm,
+  every node/.style={font=\scriptsize, align=center},
+  etapa/.style={rectangle, rounded corners=2pt, draw=black, fill=blue!6,
+                minimum width=7.6cm, minimum height=6mm, text width=7.4cm},
+  dado/.style={trapezium, trapezium left angle=72, trapezium right angle=108,
+               draw=black, fill=orange!12, minimum height=6mm, text width=5.6cm},
+  dec/.style={rectangle, draw=black, fill=green!8, minimum height=6mm,
+              text width=7.4cm, minimum width=7.6cm},
+  seta/.style={-{Stealth[length=1.6mm]}, thick}
+]
+\node[dado] (base) {Cópia anonimizada da Radford/FGCU Serial Killer Database\\4.863 homicidas seriais; 4.077 atuaram sozinhos};
+\node[etapa, below=of base] (pre) {1. Pré-processamento: códigos de ``desconhecido'',\\agrupamento de códigos, variáveis derivadas};
+\node[etapa, below=of pre] (sel) {2. Seleção por filtro: ausência, prevalência e redundância\\$\rightarrow$ 17 variáveis; casos com até 30\% de ausência (3.446)};
+\node[etapa, below=of sel] (alg) {3. Distância de Gower; Ward e K-medoids, $k \in \{2,\dots,10\}$;\\escolha de $k$ por silhueta e tamanho mínimo de grupo};
+\node[etapa, below=of alg] (wra) {4. Seleção \textit{wrapper}: importância de cada variável\\e bloco (1 $-$ ARI) contra o nível de ruído};
+\node[etapa, below=of wra] (est) {5. Validação: dados embaralhados, \textit{bootstrap} (Jaccard),\\replicação entre metades, períodos e regiões; sensibilidade};
+\node[dec, below=of est] (int) {6. Interpretação: perfis, árvore de decisão, V de Cramér,\\comparação com organizado/desorganizado e motivação};
+\node[dec, below=of int] (exp) {7. Análise complementar: agrupamento apenas\\com comportamentos expressivos};
+\draw[seta] (base) -- (pre);
+\draw[seta] (pre) -- (sel);
+\draw[seta] (sel) -- (alg);
+\draw[seta] (alg) -- (wra);
+\draw[seta] (wra) -- (est);
+\draw[seta] (est) -- (int);
+\draw[seta] (int) -- (exp);
+\end{tikzpicture}
+\caption{Fluxograma da metodologia.}
+\label{fig:fluxo}
+\end{figure}
+
+\subsection{Base de dados}
+Foi utilizada a Radford/FGCU Serial Killer Database~\cite{aamodt2023},
+mantida pela Radford University e pela Florida Gulf Coast University. A base
+reúne informações de fontes secundárias (notícias, processos judiciais,
+livros e registros públicos) sobre ofensores que mataram duas ou mais pessoas
+em eventos separados. A aba principal contém 5.986 registros e 196 colunas.
+Cada registro corresponde a um ofensor, e as variáveis descrevem a série
+criminal de forma agregada.
+
+As colunas abrangem: dados demográficos e de desenvolvimento do ofensor;
+características da série (número de vítimas, período, local, método);
+características das vítimas (sexo, faixa etária, relação com o ofensor);
+comportamentos na cena do crime (agressão sexual, tortura, mutilação,
+amarração, violência excessiva, ocultação ou deslocamento do corpo); e
+desfecho judicial. A base também traz classificações atribuídas pelos
+mantenedores: organizado/desorganizado (\texttt{OrgDis}), o código de
+motivação de Aamodt (\texttt{Aamodt Type}), com categorias como prazer,
+raiva e ganho financeiro e subtipos como ``viúva negra'' e ``anjo da
+morte'', e o código de tipo de vítima (\texttt{Victim Code}). Essas
+classificações não são usadas como alvo nem como entrada; servem apenas para
+a validação externa.
+
+\textit{Anonimização e população.} A análise foi feita sobre uma cópia
+anonimizada da base, gerada por um script versionado. A cópia mantém apenas
+os registros classificados como homicidas seriais (4.863), população-alvo do
+estudo, e exclui colunas identificadoras (nome, apelido, cidade, datas,
+ocupação e descrições textuais), restando 154 colunas. Em registros com
+combinações raras de atributos, células como o número de vítimas e a década
+foram suprimidas para reduzir o risco de reidentificação. A população
+principal é formada pelos 4.077 ofensores que atuaram sozinhos; os 786 que
+atuaram em equipe são usados apenas na análise de sensibilidade, pois os
+comportamentos de uma série em parceria não podem ser atribuídos a um único
+ofensor. Todas as tabelas produzidas são agregadas, e contagens inferiores a
+10 casos não são exibidas.
+
+\subsection{Pré-processamento}
+As transformações são feitas em código e não alteram a cópia anonimizada:
+\begin{enumerate}
+\item \textit{Padronização de ausências}: os códigos ``?'' e 99, que
+significam ``desconhecido'', e valores diferentes de 0 e 1 em variáveis
+binárias são convertidos em ausência. Célula vazia não é interpretada como
+resposta negativa.
+\item \textit{Método de homicídio}: a variável \texttt{Kill Method} tem 26
+códigos, e uma série pode ter vários. Os códigos foram agrupados em sete
+categorias de sentido próximo (arma de fogo; faca ou machado;
+estrangulamento; espancamento; veneno ou drogas; asfixia ou afogamento;
+outros), cada uma convertida em um indicador binário. A variável
+\texttt{Same Killing Method} indica se o ofensor usou sempre o mesmo método.
+\item \textit{Comportamentos raros}: seis comportamentos rituais ou
+parafílicos (necrofilia, posicionamento do corpo, levar o corpo para casa,
+canibalismo, ingestão de sangue e retirada de partes do corpo como troféu),
+individualmente presentes em 0,6\% a 3,4\% dos casos, foram combinados em um
+único indicador (presente em 7,8\%).
+\item \textit{Destino do corpo}: seis colunas binárias foram combinadas em
+uma variável categórica com quatro níveis mutuamente exclusivos (exposto no
+local, escondido no local, movido, movido e escondido), com precedência para
+o maior grau de ocultação quando mais de uma coluna é positiva.
+\item \textit{Sem imputação}: nenhum valor ausente é preenchido. A distância
+de Gower ignora, em cada par de casos, as variáveis ausentes em um dos dois.
+\end{enumerate}
+
+\subsection{Seleção de variáveis}
+Os grupos devem refletir \emph{o que o ofensor faz}. Por isso, apenas
+comportamentos na cena do crime e o método de homicídio são candidatos à
+formação dos grupos. Variáveis demográficas, de histórico de vida, de
+contexto e de desfecho judicial ficam de fora e são usadas somente para
+descrever os grupos. As características das vítimas passaram pelo mesmo
+filtro, mas, por descreverem o alvo e não a ação do ofensor, foram tratadas
+como descritivas (ver Seção~\ref{sec:res_agrup}).
+
+O filtro aplica regras fixas, iguais para todas as variáveis: (i) sai a
+variável com mais de 30\% de ausência; (ii) sai a variável binária com menos
+de 5\% ou mais de 90\% de respostas positivas, ou a categórica cuja categoria
+mais frequente reúne mais de 90\% dos casos; (iii) entre pares de variáveis
+binárias com correlação $\phi$ acima de 0,7, sai uma delas, desde que o
+dicionário confirme que medem o mesmo comportamento. A Tabela~\ref{tab:vars}
+mostra o resultado. Saíram a morte rápida (\texttt{Quick}, 30,5\% de
+ausência), a venda dos olhos da vítima (1,1\% de positivos) e a categoria
+``outros métodos'' (2,5\%). Nenhum par ultrapassou o limite de redundância
+(maior $|\phi|=0{,}43$). Restaram 17 variáveis.
+
+Por fim, foram excluídos os casos com mais de 30\% de ausência nas 17
+variáveis, pois sua posição nos grupos dependeria de poucas informações.
+Restaram 3.446 ofensores (84,5\% da população principal), dos quais 2.566 não
+têm nenhum valor ausente.
+
+\begin{table}[!t]
+\caption{Variáveis candidatas e resultado do filtro (população de 4.077 ofensores)}
+\label{tab:vars}
+\centering
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}rrl@{}}
+\toprule
+Variável & Ausência (\%) & Positivos (\%) & Filtro \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Violência e controle da vítima}}\\
+Agressão sexual & 7,7 & 34,8 & mantida \\
+Tortura & 15,7 & 7,8 & mantida \\
+Violência excessiva (\textit{overkill}) & 21,2 & 17,3 & mantida \\
+Amarrou a vítima & 22,1 & 14,7 & mantida \\
+Mutilou & 12,4 & 8,7 & mantida \\
+Morte rápida & 30,5 & 18,2 & ausência \\
+Vendou a vítima & 25,0 & 1,1 & rara \\
+\multicolumn{4}{@{}l}{\textit{Tratamento do corpo}}\\
+Corpo na água & 21,4 & 6,1 & mantida \\
+Queimou o corpo & 20,9 & 5,6 & mantida \\
+Esquartejou & 12,3 & 6,8 & mantida \\
+Ritual/parafilia (6 combinados) & 14,3 & 7,8 & mantida \\
+Destino do corpo (4 níveis) & 13,8 & --- & mantida \\
+\multicolumn{4}{@{}l}{\textit{Método de homicídio}}\\
+Arma de fogo & 8,9 & 40,1 & mantida \\
+Faca ou machado & 8,9 & 31,8 & mantida \\
+Estrangulamento & 8,9 & 30,9 & mantida \\
+Espancamento & 8,9 & 22,4 & mantida \\
+Veneno ou drogas & 8,9 & 8,2 & mantida \\
+Asfixia ou afogamento & 8,9 & 5,2 & mantida \\
+Outros métodos & 8,9 & 2,5 & rara \\
+Sempre o mesmo método & 9,9 & 64,4 & mantida \\
+\midrule
+\multicolumn{4}{@{}p{8.0cm}@{}}{\textit{Aprovadas no filtro, usadas só na descrição:} sexo das vítimas, vítima adolescente, vítima criança, tipo de vítima. \textit{Excluídas do agrupamento (validação externa):} \texttt{OrgDis}, \texttt{Aamodt Type}.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Abordagem computacional}
+O problema é de \textbf{agrupamento} (aprendizado não supervisionado): não
+existe uma variável-alvo confiável, e o objetivo é descobrir estrutura nos
+dados, não prever um rótulo. A abordagem supervisionada foi descartada
+porque os rótulos disponíveis derivam das tipologias cuja validade se quer
+examinar.
+
+\textit{Distância.} As variáveis selecionadas são binárias ou categóricas,
+o que exclui algoritmos que supõem atributos contínuos, como o K-Means e o
+Gaussian Mixture Model. Usa-se a distância de Gower~\cite{gower1971}, que
+combina tipos diferentes de variável em uma medida entre 0 e 1. As variáveis
+binárias são tratadas como assimétricas: a ausência simultânea de um
+comportamento não conta como semelhança, pois a maioria dos comportamentos é
+rara. Para variáveis binárias, essa medida equivale ao coeficiente de
+Jaccard, o mesmo usado em~\cite{canter2004}. Variáveis categóricas
+contribuem com 0 quando iguais e 1 quando diferentes.
+
+\textit{Algoritmo principal: hierárquico aglomerativo de Ward.} O método de
+Ward~\cite{ward1963} une, a cada passo, os dois grupos cuja fusão menos
+aumenta a variância interna, e tende a produzir grupos compactos e de tamanhos
+comparáveis. Como o critério pressupõe distâncias euclidianas, ele é aplicado
+à raiz quadrada da distância de Gower, transformação que torna euclidianas
+as distâncias derivadas do coeficiente de Jaccard~\cite{gowerlegendre1986}.
+O dendrograma é cortado para $k=2,\dots,10$ grupos.
+
+\textit{Algoritmo de comparação: K-medoids.} O K-medoids (PAM)~\cite{kaufman1990}
+é análogo ao K-Means, mas o centro de cada grupo é um caso real (medoide), o
+que permite usar qualquer matriz de distâncias. A inicialização segue a
+lógica do K-Means++, com 10 inicializações, seguida da fase de trocas do
+algoritmo FastPAM~\cite{schubert2019}. O K-medoids foi preferido ao K-Modes
+porque opera sobre a mesma matriz de Gower e, portanto, sobre a mesma noção
+de semelhança, o que torna a comparação entre os algoritmos direta. Se
+ambos produzem partições semelhantes (ARI elevado entre elas), há indício de
+que a estrutura está nos dados e não decorre de um método específico.
+
+\subsection{Protocolo experimental}
+Como não há rótulo a ser previsto, não há divisão em treino e teste no
+sentido supervisionado, e métricas como acurácia e F1 não se aplicam à
+formação dos grupos. O protocolo avalia a qualidade interna e,
+principalmente, a reprodutibilidade dos grupos. Todas as etapas usam
+semente aleatória fixa (42).
+
+\textit{Etapa 1 -- escolha de $k$.} Para cada algoritmo e $k$, calcula-se o
+coeficiente de silhueta médio~\cite{rousseeuw1987} sobre a matriz de Gower.
+Escolhe-se, no método de Ward, a solução de maior silhueta cujo menor grupo
+tenha ao menos 5\% dos casos; se uma solução com menos grupos estiver a até
+0,01 dessa silhueta, ela é preferida (parcimônia).
+
+\textit{Etapa 2 -- seleção \textit{wrapper}.} Cada variável é retirada, a
+distância é recalculada, o agrupamento é refeito com o mesmo $k$ e a nova
+partição é comparada com a original. A importância é $1-\mathrm{ARI}$. O
+mesmo é feito para blocos temáticos (violência, tratamento do corpo, método e
+consistência do método). Para separar efeito de ruído, o agrupamento é
+refeito 30 vezes em subamostras aleatórias de 90\% dos casos; uma variável é
+considerada influente se sua importância superar o percentil 95 desses
+valores.
+
+\textit{Etapa 3 -- comparação com dados sem estrutura.} Cada coluna é
+embaralhada separadamente, o que mantém a frequência de cada variável e
+elimina a associação entre elas. O agrupamento é refeito com o mesmo $k$, e
+a silhueta resultante (média de 10 repetições) indica o valor esperado na
+ausência de estrutura.
+
+\textit{Etapa 4 -- estabilidade por bootstrap.} São geradas $B=100$ amostras
+\textit{bootstrap} (20 para o K-medoids, de maior custo); em cada uma o
+algoritmo é reexecutado, e cada grupo original é comparado ao grupo mais
+semelhante da nova solução pelo índice de Jaccard~\cite{hennig2007}.
+
+\textit{Etapa 5 -- replicação.} A base é dividida em duas partes $A$ e $B$.
+Cada parte é agrupada separadamente; os casos de $B$ são então atribuídos ao
+medoide mais próximo dos grupos de $A$, e essa atribuição é comparada à
+partição obtida diretamente em $B$ pelo Índice de Rand Ajustado
+(ARI)~\cite{hubert1985,breckenridge2000,lange2004}. As divisões são:
+primeiro homicídio antes de 1990 e a partir de 1990; Estados Unidos e demais
+países; e, como referência, 10 divisões aleatórias em metades. Cada divisão
+substantiva é avaliada nos dois sentidos.
+
+\textit{Etapa 6 -- sensibilidade.} A solução é refeita sob decisões
+alternativas: inclusão do local do crime (seis indicadores); limite de
+ausência de 40\%; inclusão dos ofensores que atuaram em equipe; e uso apenas
+de casos completos. Cada partição é comparada à principal pelo ARI nos casos
+comuns.
+
+\textit{Etapa 7 -- interpretação.} Cada grupo é descrito pela prevalência
+dos comportamentos e nomeado por uma regra fixa: se a maioria dos casos usou
+sempre o mesmo método, o grupo recebe o nome do método mais frequente; caso
+contrário, é chamado de ``vários métodos'', ou ``[método] e outros'' quando
+um método aparece em ao menos 90\% dos casos. Uma árvore de decisão, avaliada
+por validação cruzada com 5 partições, mede quão simples é reproduzir os
+grupos a partir das variáveis. Características não usadas no agrupamento
+(vítimas, contexto, biografia) são comparadas entre os grupos pelo V de
+Cramér (variáveis categóricas) e pelo $\varepsilon^2$ do teste de
+Kruskal--Wallis (numéricas). Por fim, os grupos são comparados às
+classificações \texttt{OrgDis} e \texttt{Aamodt Type} pelo ARI, pela
+Informação Mútua Normalizada (NMI)~\cite{vinh2010} e pelo V de Cramér; tipos
+de Aamodt com menos de 30 casos são agrupados em ``outros''.
+
+\textit{Etapa 8 -- análise complementar.} Para verificar se os
+comportamentos expressivos (violência, ritual e tratamento do corpo) formam
+grupos próprios quando não competem com o método, o agrupamento de Ward é
+refeito apenas com essas dez variáveis, com a mesma regra de escolha de $k$ e
+os mesmos testes das Etapas 3 e 4, em dois conjuntos: todos os casos e apenas
+os casos com ao menos um comportamento expressivo registrado.
+
+\subsection{Métricas e critérios de sucesso}\label{sec:externa}
+\begin{itemize}
+\item \textbf{Internas}: silhueta média, entre $-1$ e $1$. Seguindo Kaufman
+e Rousseeuw~\cite{kaufman1990}, valores até 0,25 indicam ausência de
+estrutura substancial, entre 0,26 e 0,50 estrutura fraca e entre 0,51 e 0,70
+estrutura razoável.
+\item \textbf{Estabilidade}: Jaccard médio por grupo no
+\textit{bootstrap}, com referência de Hennig~\cite{hennig2007} (acima de
+0,75, estável; entre 0,6 e 0,75, razoável; abaixo de 0,5, o grupo se
+desfaz), e ARI entre partições, em que 0 indica concordância ao acaso e 1
+concordância perfeita.
+\item \textbf{Externas}: ARI, NMI e V de Cramér entre os grupos e as
+classificações existentes. Valores baixos não indicam erro do modelo;
+indicam que os grupos não correspondem às tipologias existentes.
+\end{itemize}
+
+Definiu-se, antes da execução, que uma solução seria considerada estável se
+todos os seus grupos tivessem Jaccard médio de ao menos 0,75 e o ARI nas
+replicações fosse de ao menos 0,6. Esses limiares servem de referência, não
+de regra: a ausência de grupos estáveis também seria um resultado válido.
+
+\subsection{Ferramentas e reprodutibilidade}
+A implementação foi feita em Python, com \texttt{pandas} para manipulação
+dos dados, \texttt{scikit-learn}~\cite{pedregosa2011} para silhueta, ARI,
+NMI e árvore de decisão, \texttt{SciPy} para o agrupamento hierárquico e
+testes estatísticos, e implementação própria da distância de Gower e do
+K-medoids. A análise está organizada em notebooks, um por etapa, e o código
+e as funções auxiliares são mantidos em repositório versionado.
+
+% =====================================================================
+\section{Resultados}\label{sec:resultados}
+
+\subsection{Agrupamento e escolha de $k$}\label{sec:res_agrup}
+Antes de definir o conjunto final, comparou-se o agrupamento com e sem as
+quatro variáveis de vítima, nos 3.432 casos comuns aos dois conjuntos. A
+inclusão das vítimas reduziu a silhueta em todos os valores de $k$ (para
+$k=7$, de 0,34 para 0,21), indicando que as características das vítimas
+atravessam os grupos formados pelos comportamentos em vez de reforçá-los.
+Elas foram, por isso, mantidas como variáveis descritivas.
+
+Com as 17 variáveis, a silhueta do método de Ward cresce até $k=7$ (0,368)
+e se estabiliza a partir daí (Fig.~\ref{fig:k}). Pela regra de parcimônia,
+escolheu-se $k=7$, com o menor grupo reunindo 7,2\% dos casos. O K-medoids
+com o mesmo $k$ obteve silhueta de 0,380, e as duas partições concordam
+fortemente (ARI de 0,82). Pela escala de Kaufman e Rousseeuw, trata-se de
+estrutura fraca. A silhueta por caso mostra que a maior parte dos casos com
+silhueta negativa está em dois grupos: G1 (20,2\% de seus casos) e G7
+(17,6\%).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{03_escolha_k.png}
+\caption{Silhueta média por número de grupos, para Ward e K-medoids.}
+\label{fig:k}
+\end{figure}
+
+A Tabela~\ref{tab:grupos} e a Fig.~\ref{fig:perfil} descrevem os sete
+grupos. Cinco deles (G3 a G7) reúnem ofensores que usaram sempre o mesmo
+método, e cada um corresponde a um método: arma de fogo, veneno ou drogas,
+estrangulamento, faca ou machado e espancamento. Os outros dois reúnem
+ofensores que variaram o método: G2 usa arma de fogo em 96\% dos casos,
+quase sempre combinada com faca; G1 combina faca (63\%), estrangulamento
+(61\%) e espancamento (55\%). Os comportamentos expressivos variam entre os
+grupos, mas sem definir fronteiras: G1 concentra mais agressão sexual (46\%),
+violência excessiva (32\%), mutilação e esquartejamento; G5 tem 73\% de
+agressão sexual; G6, 45\% de violência excessiva; e G4 quase não apresenta
+esses comportamentos. Uma árvore de decisão com três níveis reproduz os
+grupos com acurácia de 80\% (desvio-padrão 0,8 ponto percentual), e com cinco
+níveis, 96\%, o que mostra que os grupos podem ser descritos por poucas
+regras simples.
+
+\begin{table}[!t]
+\caption{Grupos obtidos (Ward, $k=7$)}
+\label{tab:grupos}
+\centering
+\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Grupo & Casos & \% & Jaccard & Silh. neg. (\%) \\
+\midrule
+G1 -- Vários métodos & 737 & 21,4 & 0,64 & 20,2 \\
+G2 -- Arma de fogo e outros & 533 & 15,5 & 0,49 & 6,2 \\
+G3 -- Arma de fogo & 830 & 24,1 & 0,94 & 1,2 \\
+G4 -- Veneno ou drogas & 247 & 7,2 & 0,99 & 0,0 \\
+G5 -- Estrangulamento & 483 & 14,0 & 0,96 & 0,6 \\
+G6 -- Faca ou machado & 332 & 9,6 & 0,94 & 0,6 \\
+G7 -- Espancamento & 284 & 8,2 & 0,86 & 17,6 \\
+\bottomrule
+\multicolumn{5}{@{}p{8.0cm}@{}}{Jaccard: média em 100 amostras \textit{bootstrap}. Silh. neg.: \% de casos do grupo com silhueta negativa.}
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{06_perfil_comportamental.png}
+\caption{Perfil comportamental dos grupos: percentual de casos de cada grupo com cada característica usada na formação dos grupos.}
+\label{fig:perfil}
+\end{figure*}
+
+\subsection{Importância das variáveis}
+O nível de ruído, medido por subamostragem, foi de $1-\mathrm{ARI}=0{,}198$
+em média, com percentil 95 de 0,238. Acima desse limite ficaram apenas a
+consistência do método (0,58), os indicadores de faca ou machado (0,49),
+arma de fogo (0,44), estrangulamento (0,40), espancamento (0,40) e asfixia
+(0,26), e o corpo queimado (0,25), este praticamente no limite. Todas as
+variáveis de violência, ritual e destino do corpo ficaram dentro do ruído.
+O teste por blocos confirma o padrão (Fig.~\ref{fig:blocos}): retirar o bloco
+de método altera a partição quase por completo (0,73), e retirar a
+consistência do método também a altera fortemente (0,58), enquanto retirar
+os blocos de violência (0,21) ou de tratamento do corpo (0,24) produz efeito
+equivalente ao de uma pequena variação na amostra.
+
+Retirar o bloco de tratamento do corpo aumentou a silhueta em 0,13. Esse
+ganho não foi usado como critério de exclusão: retirar variáveis que não
+acompanham a divisão principal tende a elevar a silhueta artificialmente e,
+no limite, reduziria a análise a uma classificação por método. As 17
+variáveis foram mantidas, e a importância foi usada na interpretação.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{04_importancia_blocos.png}
+\caption{Importância de cada bloco de variáveis ($1-\mathrm{ARI}$ após a retirada). A faixa cinza indica o nível de ruído por subamostragem.}
+\label{fig:blocos}
+\end{figure}
+
+\subsection{Validação}
+A Tabela~\ref{tab:validacao} resume a validação. A silhueta nos dados reais
+(0,37) é muito superior à obtida com as colunas embaralhadas (0,04), o que
+indica que os grupos não são artefato do algoritmo. No \textit{bootstrap}, o
+ARI médio foi de 0,77 para o Ward e 0,92 para o K-medoids. Cinco dos sete
+grupos são estáveis (Jaccard entre 0,86 e 0,99), todos de método único; G1
+é razoavelmente estável (0,64), e G2 se desfaz (0,49).
+
+Na replicação, as divisões aleatórias em metades produziram ARI médio de
+0,70, valor que serve de referência para o que se espera quando as partes
+não diferem. A estrutura se reproduziu entre períodos (0,66 e 0,67) em nível
+próximo dessa referência e, em nível um pouco inferior, entre os Estados
+Unidos e os demais países (0,59 e 0,60). Nas análises de sensibilidade, a
+inclusão dos casos em equipe e o limite de ausência de 40\% produziram
+partições muito semelhantes à principal (ARI de 0,78); a inclusão do local
+do crime e o uso apenas de casos completos produziram concordância menor
+(0,64). O número de grupos preferido pela silhueta variou entre 6 e 10 nos
+cenários alternativos.
+
+Em relação ao critério definido antes da execução, a solução atende ao
+requisito de replicação, exceto pela divisão dos Estados Unidos para os
+demais países, que ficou no limite (0,59), mas não ao de estabilidade de
+todos os grupos, por causa de G1 e G2.
+
+\begin{table}[!t]
+\caption{Síntese da validação da solução principal}
+\label{tab:validacao}
+\centering
+\scriptsize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Teste & Valor \\
+\midrule
+Silhueta: dados reais / embaralhados & 0,37 / 0,04 \\
+ARI \textit{bootstrap}: Ward / K-medoids & 0,77 / 0,92 \\
+Grupos estáveis (Jaccard $\geq$ 0,75) & 5 de 7 \\
+\midrule
+Replicação: metades aleatórias (referência) & 0,70 \\
+Replicação: antes de 1990 $\rightarrow$ 1990 ou depois & 0,65 \\
+Replicação: 1990 ou depois $\rightarrow$ antes de 1990 & 0,67 \\
+Replicação: EUA $\rightarrow$ demais países & 0,59 \\
+Replicação: demais países $\rightarrow$ EUA & 0,60 \\
+\midrule
+Sensibilidade: local do crime & 0,64 \\
+Sensibilidade: limite de ausência de 40\% & 0,78 \\
+Sensibilidade: inclusão de casos em equipe & 0,78 \\
+Sensibilidade: apenas casos completos & 0,64 \\
+\bottomrule
+\multicolumn{2}{@{}p{8.0cm}@{}}{Replicação e sensibilidade: ARI entre partições.}
+\end{tabular}
+\end{table}
+
+\subsection{Características não usadas na formação dos grupos}
+A Tabela~\ref{tab:efeitos} ordena as características descritivas pelo
+tamanho da associação com os grupos. A maior associação é com o sexo do
+autor (V de Cramér de 0,57): no grupo de veneno ou drogas (G4), 69\% dos
+ofensores são mulheres, contra 3\% a 17\% nos demais grupos e 10\% no total.
+Nesse grupo, 56\% dos casos têm vítimas da própria família e 31\% têm
+pacientes ou pessoas sob cuidado do ofensor. O grupo de estrangulamento (G5)
+concentra vítimas mulheres (78\%) e vítimas em situação de rua ou
+profissionais do sexo (22\%). A proporção de casos nos Estados Unidos, de
+70\% no total, chega a 86\% e 88\% nos grupos de arma de fogo (G3 e G2) e cai
+para 36\% em G4 (Fig.~\ref{fig:contexto}). Já o período do primeiro
+homicídio varia pouco entre os grupos (0,13).
+
+As variáveis biográficas têm alta ausência (de 31\% a 93\%) e devem ser lidas
+como exploratórias. Nos casos com registro, G4 se distingue por mais
+ofensores casados (78\%, contra 28\% a 39\%), menos prisões anteriores (54\%,
+contra 77\% a 92\%), menos abuso de álcool e drogas e idade mediana mais alta
+no primeiro homicídio (34 anos, contra 24 a 28). As variáveis numéricas
+(idade, número de vítimas, duração da série, QI e escolaridade) praticamente
+não diferem entre os grupos ($\varepsilon^2 \leq 0{,}05$).
+
+\begin{table}[!t]
+\caption{Associação entre os grupos e características não usadas na sua formação}
+\label{tab:efeitos}
+\centering
+\scriptsize
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Característica & Bloco & Casos & Efeito \\
+\midrule
+Autoras mulheres & contexto & 3.446 & 0,57 \\
+Sexo das vítimas & vítimas & 3.372 & 0,35 \\
+Tipo de motivação (Aamodt) & tipologia & 3.266 & 0,35 \\
+Crimes nos EUA & contexto & 3.446 & 0,34 \\
+Tipo de vítima & vítimas & 3.082 & 0,29 \\
+Abuso de drogas & biografia & 744 & 0,28 \\
+Casado(a) & biografia & 2.364 & 0,26 \\
+Organizado/desorganizado & tipologia & 1.236 & 0,26 \\
+Prisão anterior & biografia & 1.821 & 0,24 \\
+Vítima criança & vítimas & 3.407 & 0,19 \\
+Vítima adolescente & vítimas & 3.200 & 0,15 \\
+Primeiro crime antes de 1990 & contexto & 3.397 & 0,13 \\
+Idade no 1º homicídio & biografia & 3.348 & 0,05$^{*}$ \\
+\bottomrule
+\multicolumn{4}{@{}p{8.0cm}@{}}{Efeito: V de Cramér; $^{*}$$\varepsilon^2$ de Kruskal--Wallis. Casos: com a informação registrada. Lista resumida; demais características na tabela completa do notebook 06.}
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{06_contexto.png}
+\caption{Percentual de casos de cada grupo nos Estados Unidos, com primeiro homicídio antes de 1990 e com autoria feminina. A linha tracejada indica o total.}
+\label{fig:contexto}
+\end{figure*}
+
+\subsection{Comparação com tipologias existentes}
+A concordância com a classificação organizado/desorganizado, disponível em
+apenas 36\% dos casos, é praticamente nula (ARI de 0,03; NMI de 0,06), embora
+haja uma tendência: os grupos de veneno e de arma de fogo são 96\% e 90\%
+``organizados'', enquanto os de faca e de vários métodos têm mais casos
+``desorganizados'' (45\% e 36\%). A concordância com a tipologia de motivação
+de Aamodt também é baixa (ARI de 0,07; NMI de 0,13), mas há associação
+moderada (V de Cramér de 0,35) concentrada em dois grupos: em G5, 65\% dos
+casos são de prazer com estupro; em G4 predominam ``viúva negra'' (25\%),
+``anjo da morte'' (22\%) e ganho financeiro (13\%).
+
+\subsection{Comportamentos expressivos sem o método}
+Na análise complementar, 47,4\% dos casos não têm nenhum dos nove
+comportamentos expressivos registrado, e apenas 12\% têm três ou mais.
+Agrupando todos os casos, obteve-se silhueta de 0,47 com quatro grupos, mas
+o maior deles (43\% dos casos) reúne justamente os casos sem registro, que
+na distância de Gower só podem ser comparados pelo destino do corpo e ficam
+muito próximos entre si. Restrita aos 1.814 casos com algum comportamento
+registrado, a análise produziu seis grupos com silhueta de 0,26, pouco acima
+dos dados embaralhados (0,17), ARI médio de 0,50 no \textit{bootstrap} e
+apenas um grupo estável (Fig.~\ref{fig:expressivos}). Os grupos expressivos
+quase não coincidem com os de método (ARI de 0,08 e 0,02). Ainda assim, o
+grupo sem registro reúne 87\% dos casos de veneno e 69\% dos de arma de fogo,
+mas apenas 9\% dos de estrangulamento.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{07_comparacao.png}
+\caption{Silhueta (dados reais e embaralhados) e estabilidade no \textit{bootstrap} da solução principal e das soluções formadas apenas por comportamentos expressivos.}
+\label{fig:expressivos}
+\end{figure}
+
+% =====================================================================
+\section{Discussão}\label{sec:discussao}
+
+\subsection{Existem padrões estáveis?}
+Os resultados indicam que sim, com ressalvas. A estrutura é fraca pela
+escala de Kaufman e Rousseeuw, mas claramente distinta da obtida em dados
+sem estrutura, concordante entre dois algoritmos de natureza diferente e
+estável para cinco dos sete grupos. A replicação entre períodos ficou próxima
+da obtida entre metades aleatórias, o que sugere que os padrões não mudaram
+de forma relevante ao longo das décadas, apesar da variação na incidência
+relatada em~\cite{yaksic2019}. Entre regiões, a replicação foi um pouco
+menor, o que é coerente com a diferença de composição dos grupos entre os
+Estados Unidos e os demais países. A estabilidade, porém, não é uniforme: os
+grupos de método único são robustos, enquanto os grupos de ofensores que
+variam o método (G1 e G2) são menos coesos e menos estáveis, e o número de
+grupos preferido muda entre cenários. Isso sugere que a variação entre
+ofensores versáteis é mais bem descrita como contínua do que como tipos
+discretos.
+
+\subsection{Por que os grupos se organizam pelo método?}
+O resultado central é que os padrões estáveis são padrões de método e de
+consistência no seu uso, e não de estilo expressivo. Três fatores ajudam a
+explicar isso. Primeiro, o método é registrado em quase todos os casos (8,9\%
+de ausência) e de forma pouco ambígua, enquanto comportamentos como tortura
+e ritual dependem do detalhamento da fonte. Segundo, o método divide os
+ofensores de forma nítida, pois cada série usa um ou poucos métodos, e a
+consistência no uso do método foi a variável mais influente. Terceiro, os
+comportamentos expressivos são raros e se distribuem por todos os grupos.
+A análise complementar mostra que essa ausência de estrutura não se deve
+apenas à dominância do método: mesmo isolados, os comportamentos expressivos
+formam grupos pouco acima do acaso e instáveis.
+
+Esse quadro dialoga com Canter et~al.~\cite{canter2004}, que encontraram
+comportamentos ``organizados'' comuns à maioria dos ofensores e não
+identificaram dois tipos opostos, e com Taylor et~al.~\cite{taylor2012}, que
+não recuperaram as categorias tradicionais. A concordância quase nula com a
+classificação organizado/desorganizado vai na mesma direção. Os grupos
+obtidos, portanto, não reproduzem as tipologias existentes porque cortam a
+população por outro eixo: as tipologias tradicionais se baseiam em
+planejamento, controle ou motivação, inferidos por especialistas, enquanto
+os grupos aqui foram formados apenas pelo que foi registrado sobre a ação.
+
+\subsection{Os grupos têm significado além do método?}
+Sim, em parte. Características que não participaram da formação dos grupos
+diferem de forma moderada a forte entre eles. O grupo de veneno ou drogas
+reúne um perfil coerente e distinto (autoras mulheres, vítimas da família ou
+sob cuidado, maior proporção de casados, início mais tardio e menos
+antecedentes), que corresponde às categorias ``viúva negra'' e ``anjo da
+morte'' da tipologia de Aamodt. O grupo de estrangulamento concentra vítimas
+mulheres e motivação sexual. Essas associações são evidência de validade
+externa: a partição por comportamento captura diferenças reais entre
+ofensores. Por outro lado, o método também reflete oportunidade e contexto,
+e não apenas comportamento. A concentração dos grupos de arma de fogo nos
+Estados Unidos é compatível com a maior disponibilidade de armas no país, e
+o envenenamento é mais acessível a quem cuida de doentes ou familiares.
+Parte da separação pode, portanto, refletir acesso a meios, e não um traço
+do ofensor.
+
+\subsection{Limitações}
+Primeiro, a base é construída a partir de fontes secundárias, e a codificação
+de comportamentos depende do que foi noticiado ou julgado; quase metade dos
+casos não tem nenhum comportamento expressivo registrado, e não é possível
+distinguir ausência do comportamento de ausência de registro. Segundo, a
+unidade de análise é a série agregada: um comportamento ocorrido uma única
+vez é codificado como presente para toda a série. Terceiro, a exclusão de
+casos com mais de 30\% de ausência (15,5\% da população principal) pode
+favorecer séries mais documentadas. Quarto, as variáveis biográficas têm alta
+ausência, e as classificações externas estão disponíveis apenas para parte
+dos casos (36\% para organizado/desorganizado). Quinto, a decisão de manter
+as vítimas como variáveis descritivas foi tomada após comparar as duas
+soluções, o que foi registrado e justificado, mas constitui uma escolha
+condicionada aos dados. Por fim, a anonimização removeu datas e locais
+detalhados, o que restringiu as comparações temporais e geográficas a duas
+categorias cada.
+
+% =====================================================================
+\section{Conclusões}\label{sec:conclusoes}
+Este trabalho investigou se comportamentos registrados na cena do crime
+formam agrupamentos estáveis entre homicidas seriais. Com 3.446 ofensores
+da Radford/FGCU Serial Killer Database, distância de Gower e dois algoritmos
+de agrupamento, obteve-se uma solução com sete grupos de estrutura fraca,
+mas real, que se manteve sob reamostragem, entre períodos, entre regiões e
+sob diferentes decisões de preparação dos dados. Os padrões estáveis são,
+porém, padrões de método: cinco grupos correspondem a ofensores que usaram
+sempre o mesmo método e são robustos, enquanto os ofensores que variaram o
+método formam grupos menos definidos. Os comportamentos expressivos
+caracterizam os grupos, mas não definem suas fronteiras, nem quando
+analisados isoladamente.
+
+As contribuições do trabalho são três. Primeiro, um protocolo de avaliação
+de estabilidade que vai além da obtenção de grupos, combinando comparação
+com dados sem estrutura, \textit{bootstrap}, replicação e sensibilidade.
+Segundo, a evidência, em uma base ampla e internacional, de que as
+tipologias organizado/desorganizado e de motivação não emergem dos
+comportamentos registrados, em linha com estudos anteriores com amostras
+menores. Terceiro, a identificação de perfis com validade externa, em
+especial o grupo de envenenamento, associado a autoras mulheres e a vítimas
+próximas.
+
+Como trabalhos futuros, sugere-se: repetir a análise com dados codificados
+por crime, e não por série, o que permitiria estudar a consistência do
+comportamento ao longo da série; comparar os resultados com modelos de
+classes latentes, que tratam a ausência de registro de forma explícita;
+controlar o efeito do acesso a armas, por exemplo analisando separadamente
+os casos dos Estados Unidos; e aplicar o mesmo protocolo a outras bases, para
+verificar se a predominância do método se mantém.
+
+% =====================================================================
+\begin{thebibliography}{00}
+
+\bibitem{dhaliwal2026} M. L. Dhaliwal, E. Beauregard, and J. Chopin,
+``Typologies of serial homicide offenders,'' in \textit{The Psychology of
+Serial Murder}, S. Gupta, M. Sorochinski, and W. O'Donohue, Eds. Cham,
+Switzerland: Springer, 2026, pp. 153--172, doi:
+10.1007/978-3-032-22228-2\_8.
+
+\bibitem{sorochinski2026} M. Sorochinski and S. Gupta, ``Researching serial
+homicide: Methodological frameworks, constraints, and emerging trends,'' in
+\textit{The Psychology of Serial Murder}, S. Gupta, M. Sorochinski, and
+W. O'Donohue, Eds. Cham, Switzerland: Springer, 2026, pp. 35--58, doi:
+10.1007/978-3-032-22228-2\_3.
+
+\bibitem{ressler1988} R. K. Ressler, A. W. Burgess, and J. E. Douglas,
+\textit{Sexual Homicide: Patterns and Motives}. Lexington, MA, USA:
+Lexington Books, 1988.
+
+\bibitem{canter2004} D. V. Canter, L. J. Alison, E. Alison, and N. Wentink,
+``The organized/disorganized typology of serial murder: Myth or model?,''
+\textit{Psychology, Public Policy, and Law}, vol. 10, no. 3, pp. 293--320,
+2004, doi: 10.1037/1076-8971.10.3.293.
+
+\bibitem{taylor2012} S. Taylor, D. Lambeth, G. Green, R. Bone, and
+M. A. Cahillane, ``Cluster analysis examination of serial killer profiling
+categories: A bottom-up approach,'' \textit{Journal of Investigative
+Psychology and Offender Profiling}, vol. 9, no. 1, pp. 30--51, 2012, doi:
+10.1002/jip.149.
+
+\bibitem{georgoulis2024} H. Georgoulis, E. Beauregard, and J. Chopin,
+``Identifying victim types in sexual homicide: A latent class analysis using
+interactional victimology theories,'' \textit{Behavioral Sciences \& the
+Law}, vol. 42, no. 4, pp. 474--489, 2024, doi: 10.1002/bsl.2678.
+
+\bibitem{khoshnood2020} A. Khoshnood, H. Ohlsson, J. Sundquist, and
+K. Sundquist, ``Deadly violence in Sweden: Profiling offenders through a
+latent class analysis,'' \textit{International Journal of Law and
+Psychiatry}, vol. 71, art. 101603, 2020, doi: 10.1016/j.ijlp.2020.101603.
+
+\bibitem{ha2021} B. Ha, ``Using machine learning to predict serial killers'
+vital goal,'' in \textit{Proc. 3rd Int. Conf. Intelligent Science and
+Technology (ICIST)}, 2021, pp. 27--32, doi: 10.1145/3507959.3507964.
+
+\bibitem{beauregard2025} E. Beauregard and J. Chopin, ```Sorting things
+out': A scoping review of sexual homicide typologies,'' \textit{Behavioral
+Sciences \& the Law}, vol. 43, no. 4, pp. 419--435, 2025, doi:
+10.1002/bsl.2722.
+
+\bibitem{aamodt2023} M. G. Aamodt, T. Leary, and S. Girimurugan,
+\textit{Radford/FGCU Annual Report on Serial Killer Statistics: 2023}.
+Radford, VA, USA: Radford University, 2023, doi:
+10.13140/RG.2.2.14080.20489.
+
+\bibitem{yaksic2019} E. Yaksic \textit{et al.}, ``Detecting a decline in
+serial homicide: Have we banished the devil from the details?,''
+\textit{Cogent Social Sciences}, vol. 5, no. 1, art. 1678450, 2019, doi:
+10.1080/23311886.2019.1678450.
+
+\bibitem{marono2020} A. J. Marono, S. Reid, E. Yaksic, and D. A. Keatley,
+``A behaviour sequence analysis of serial killers' lives: From childhood
+abuse to methods of murder,'' \textit{Psychiatry, Psychology and Law},
+vol. 27, no. 1, pp. 126--137, 2020, doi: 10.1080/13218719.2019.1695517.
+
+\bibitem{gower1971} J. C. Gower, ``A general coefficient of similarity and
+some of its properties,'' \textit{Biometrics}, vol. 27, no. 4,
+pp. 857--871, 1971, doi: 10.2307/2528823.
+
+\bibitem{ward1963} \pend{conferir} J. H. Ward, ``Hierarchical grouping to
+optimize an objective function,'' \textit{Journal of the American
+Statistical Association}, vol. 58, no. 301, pp. 236--244, 1963, doi:
+10.1080/01621459.1963.10500845.
+
+\bibitem{gowerlegendre1986} \pend{conferir} J. C. Gower and P. Legendre,
+``Metric and Euclidean properties of dissimilarity coefficients,''
+\textit{Journal of Classification}, vol. 3, no. 1, pp. 5--48, 1986, doi:
+10.1007/BF01896809.
+
+\bibitem{schubert2019} \pend{conferir} E. Schubert and P. J. Rousseeuw,
+``Faster k-medoids clustering: Improving the PAM, CLARA, and CLARANS
+algorithms,'' in \textit{Similarity Search and Applications (SISAP)},
+Lecture Notes in Computer Science, vol. 11807. Cham, Switzerland: Springer,
+2019, pp. 171--187, doi: 10.1007/978-3-030-32047-8\_16.
+
+\bibitem{rousseeuw1987} P. J. Rousseeuw, ``Silhouettes: A graphical aid to
+the interpretation and validation of cluster analysis,'' \textit{Journal of
+Computational and Applied Mathematics}, vol. 20, pp. 53--65, 1987, doi:
+10.1016/0377-0427(87)90125-7.
+
+\bibitem{hennig2007} C. Hennig, ``Cluster-wise assessment of cluster
+stability,'' \textit{Computational Statistics \& Data Analysis}, vol. 52,
+no. 1, pp. 258--271, 2007, doi: 10.1016/j.csda.2006.11.025.
+
+\bibitem{hubert1985} L. Hubert and P. Arabie, ``Comparing partitions,''
+\textit{Journal of Classification}, vol. 2, no. 1, pp. 193--218, 1985, doi:
+10.1007/BF01908075.
+
+\bibitem{breckenridge2000} \pend{conferir} J. N. Breckenridge, ``Validating
+cluster analysis: Consistent replication and symmetry,'' \textit{Multivariate
+Behavioral Research}, vol. 35, no. 2, pp. 261--285, 2000, doi:
+10.1207/S15327906MBR3502\_5.
+
+\bibitem{lange2004} T. Lange, V. Roth, M. L. Braun, and J. M. Buhmann,
+``Stability-based validation of clustering solutions,'' \textit{Neural
+Computation}, vol. 16, no. 6, pp. 1299--1323, 2004, doi:
+10.1162/089976604773717621.
+
+\bibitem{kaufman1990} L. Kaufman and P. J. Rousseeuw, \textit{Finding Groups
+in Data: An Introduction to Cluster Analysis}. New York, NY, USA: Wiley,
+1990.
+
+\bibitem{vinh2010} N. X. Vinh, J. Epps, and J. Bailey, ``Information
+theoretic measures for clusterings comparison: Variants, properties,
+normalization and correction for chance,'' \textit{Journal of Machine
+Learning Research}, vol. 11, pp. 2837--2854, 2010.
+
+\bibitem{pedregosa2011} F. Pedregosa \textit{et al.}, ``Scikit-learn:
+Machine learning in Python,'' \textit{Journal of Machine Learning
+Research}, vol. 12, pp. 2825--2830, 2011.
+
+\end{thebibliography}
+
+\end{document}

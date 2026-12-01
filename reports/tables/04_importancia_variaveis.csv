@@ -1,0 +1,18 @@
+variavel,importancia,variacao_silhueta,influente
+mesmo_metodo,0.582,-0.099,True
+met_faca_machado,0.485,-0.094,True
+met_arma_fogo,0.441,-0.061,True
+met_estrangulamento,0.404,-0.079,True
+met_espancamento,0.403,-0.081,True
+met_asfixia_afogamento,0.262,0.002,True
+Body Burned,0.253,0.009,True
+Mutilate,0.231,0.01,False
+Sexual Assault,0.226,0.022,False
+Dismembered,0.22,-0.027,False
+destino_corpo,0.217,0.083,False
+Placed in body of water,0.212,0.002,False
+Torture,0.2,-0.022,False
+Overkill,0.198,-0.02,False
+ritual_parafilia,0.196,-0.021,False
+Bound,0.177,-0.003,False
+met_veneno_drogas,0.096,-0.027,False

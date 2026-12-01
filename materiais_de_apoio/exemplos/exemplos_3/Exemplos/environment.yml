@@ -1,0 +1,55 @@
+name: ml-env
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  # Versão do Python (estável para ampla compatibilidade)
+  - python=3.12
+
+  # Manipulação e análise de dados
+  - pandas
+  - numpy
+  - scipy
+
+  # Visualização
+  - matplotlib
+  - seaborn
+
+  # Machine Learning clássico
+  - scikit-learn
+
+  # Jupyter e ambiente interativo
+  - jupyterlab
+  - notebook
+  - ipykernel
+
+  # Utilidades
+  - tqdm
+  - joblib
+
+  # Deep Learning (via pip, melhor compatibilidade)
+  - pip
+  - pip:
+      - tensorflow
+      - keras
+      - tensorboard
+
+      # Manipulação avançada de dados
+      - openpyxl
+      - xlrd
+
+      # Visualização adicional
+      - plotly
+
+      # Modelagem e tuning
+      - optuna
+
+      #NLP (opcional, mas útil)
+      - nltk
+      - spacy
+
+      # Versionamento e experimentação
+      - mlflow
+
+      

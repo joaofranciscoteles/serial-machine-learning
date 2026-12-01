@@ -1,0 +1,197 @@
+﻿coluna,ausentes,percentual_ausente
+Number,0,0.0
+Name,0,0.0
+Prison ID,2954,49.3
+Alias or AKA,5697,95.2
+Type of Killer,1,0.0
+Sex,0,0.0
+Race,38,0.6
+WhiteMale,37,0.6
+WhiteMale20s,119,2.0
+NumVics,66,1.1
+Region,0,0.0
+Country,0,0.0
+State,524,8.8
+County,1574,26.3
+City,570,9.5
+US,0,0.0
+birthyear,421,7.0
+BirthDate,2491,41.6
+Birth Decade,427,7.1
+Birth Month,2477,41.4
+Birth Day,2508,41.9
+Birth Place,3118,52.1
+Birth State,4222,70.5
+Age1stKill,505,8.4
+AgeLastKill,472,7.9
+Age Group,489,8.2
+Mid to Late 20s,483,8.1
+DateFirst,175,2.9
+DateFinal,86,1.4
+Victim Code,1072,17.9
+Aamodt Code,563,9.4
+Aamodt Type,565,9.4
+Height in Inches,4409,73.7
+Raised,4438,74.1
+FamEvent,5696,95.2
+AgeEvent,5714,95.5
+Rasied2,3894,65.1
+BirthRank,5101,85.2
+BirthCat,5043,84.2
+NumSibs,4946,82.6
+SchoolProb,5504,91.9
+Teased/Bullied,5662,94.6
+Educ,5025,83.9
+Degree,5343,89.3
+Educ Level at time of first kill,5384,89.9
+IQ1,5662,94.6
+IQ2,5885,98.3
+VerbalIQ,5942,99.3
+PerfIQ,5944,99.3
+Military,2720,45.4
+Branch,2775,46.4
+Combat,2993,50.0
+Killed,3054,51.0
+AppliedCop,5138,85.8
+WorkedCop,83,1.4
+Fired,5834,97.5
+Attrac,5663,94.6
+Physical Disability,5501,91.9
+Speech Disability,5575,93.1
+XYY,5809,97.0
+BrainAb,5595,93.5
+Chem,5809,97.0
+HeadInj,5624,94.0
+Police Groupie,5674,94.8
+BedWet,5724,95.6
+Animal,5565,93.0
+Fire,5586,93.3
+Any Triad,5604,93.6
+All Triad,5630,94.1
+PsychAbuse,5295,88.5
+PhysAbuse,5224,87.3
+SexAbuse,5272,88.1
+AnyAbuse,5091,85.0
+ParMarSta,5618,93.9
+DadStable,5576,93.2
+MomStable,5679,94.9
+DadSA,5571,93.1
+MomSA,5628,94.0
+Killer abuse alcohol,5162,86.2
+Killer abuse drugs,4957,82.8
+Married?,2415,40.3
+Marital Status,2851,47.6
+Number of Children,4407,73.6
+LivChild,5518,92.2
+LiveWith,5635,94.1
+Sexual Orientation,1919,32.1
+Occupation,3779,63.1
+Broad Occupation,4028,67.3
+SOC Code,5124,85.6
+Previous Arrests,3298,55.1
+Previous jail or prison time,3288,54.9
+AgeKill,524,8.8
+AgeSeries,525,8.8
+Killed Prior to Series,307,5.1
+Kill Method,578,9.7
+Kill with Hands,525,8.8
+Weapon,2531,42.3
+Gun,2282,38.1
+Partner,235,3.9
+Method Description,606,10.1
+Single Killing Method,637,10.6
+Same Killing Method,639,10.7
+PartName,4711,78.7
+Partner Relation,698,11.7
+PartSex,4985,83.3
+VicSex,424,7.1
+# Male,552,9.2
+# Female,574,9.6
+Race of Victim,444,7.4
+# White,457,7.6
+# Black,501,8.4
+# Hisp,522,8.7
+#Asian,552,9.2
+NatAm,444,7.4
+# Mid East/Nor Afr,5783,96.6
+NHPI,1855,31.0
+Same Race & Sex,626,10.5
+"Same race, sex, age",890,14.9
+Adult Victim,281,4.7
+Teen Victim,913,15.3
+ChildVictim,380,6.3
+Actual Ages,1070,17.9
+Primary Victim Age,749,12.5
+GetToCrime,5819,97.2
+LocAbduct,4425,73.9
+LocKilling,1536,25.7
+Sexual Assault,506,8.5
+Torture,1009,16.9
+Sought victim to kill,868,14.5
+Overkill,1312,21.9
+Quick,1919,32.1
+Blindfold,1617,27.0
+Bound,1419,23.7
+Mutilate,817,13.6
+Totem,4297,71.8
+Necrophilia,369,6.2
+AteBody,358,6.0
+DrankBlood,364,6.1
+Posed,407,6.8
+Body Totem,482,8.1
+Item Totem,5044,84.3
+News,5669,94.7
+BodyLeft,895,15.0
+LeftHidden,973,16.3
+LeftBuried,934,15.6
+Moved,985,16.5
+MovedHide,938,15.7
+MovedBuried,929,15.5
+Placed in body of water,1337,22.3
+Body Burned,1315,22.0
+Dismembered,777,13.0
+TakenHome,830,13.9
+DisorPoints,4229,70.6
+OrgDis,3886,64.9
+Mental,4775,79.8
+MentalFac,3716,62.1
+Psychological Diagnosis,5525,92.3
+Date Arrested,1445,24.1
+Killed inmate or guard in Prison,291,4.9
+Social Media,117,2.0
+Confessed,1119,18.7
+NGRI,643,10.7
+Sentence,724,12.1
+Verdict,719,12.0
+Exec,1264,21.1
+DateDeath,3958,66.1
+Suicide,3976,66.4
+DeathMeth,4101,68.5
+Current Status,605,10.1
+Post-Final Murder Parole/Release Date,5937,99.2
+Suspected Deaths,71,1.2
+Confessed Deaths,1357,22.7
+Convicted Deaths,743,12.4
+Years Between First and Last,201,3.4
+YearFirst,180,3.0
+YearFinal,88,1.5
+2020,11,0.2
+2010,33,0.6
+2000,49,0.8
+1990,41,0.7
+1980,38,0.6
+1970,40,0.7
+1960,39,0.7
+1950,37,0.6
+1940,37,0.6
+1930,39,0.7
+1920,42,0.7
+1910,41,0.7
+1900,44,0.7
+Century Started,31,0.5
+Decade Started,58,1.0
+Other information,5579,93.2
+Nickname,5908,98.7
+Organizational,71,1.2
+FrequencyCategory,102,1.7
+Parole Comment,4956,82.8

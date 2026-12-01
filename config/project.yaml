@@ -1,0 +1,18 @@
+project_name: serial_homicide
+random_seed: 42
+confidential_data_directory: data/restricted
+anonymized_data_directory: data/anonimizada
+intermediate_directory: data/intermediario
+report_directory: reports
+
+validation:
+  analysis_unit: offender_and_series
+  bootstrap_stability: true
+  temporal_validation: true
+  geographic_validation: true
+  reserve_existing_typologies_for_external_comparison: true
+
+privacy:
+  export_row_level_data: false
+  export_direct_identifiers: false
+  minimum_reported_group_size: 10

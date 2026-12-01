@@ -1,0 +1,172 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pipeline do agrupamento</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: uma coluna vertical de etapas ligadas por setas, cada fase com sua cor; explicações ao lado em telas largas */
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --fg:#1d232a; --muted:#5a6470; --line:#d5dbe1;
+  --prep:#2f6f9f; --sel:#8a5a00; --clu:#6b3fa0; --val:#1f7a52; --int:#a23b3b;
+  --prep-bg:#e8f1f8; --sel-bg:#f8f0e0; --clu-bg:#f1ebf8; --val-bg:#e6f4ec; --int-bg:#f8e9e9;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14181c; --surface:#1c2228; --fg:#e6e9ec; --muted:#9aa4ae; --line:#2f3740;
+  --prep:#7ab4e0; --sel:#e0b25c; --clu:#b993e6; --val:#6cc89c; --int:#e58a8a;
+  --prep-bg:#1a2833; --sel-bg:#2c2516; --clu-bg:#251e30; --val-bg:#17291f; --int-bg:#2e1c1c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14181c; --surface:#1c2228; --fg:#e6e9ec; --muted:#9aa4ae; --line:#2f3740;
+  --prep:#7ab4e0; --sel:#e0b25c; --clu:#b993e6; --val:#6cc89c; --int:#e58a8a;
+  --prep-bg:#1a2833; --sel-bg:#2c2516; --clu-bg:#251e30; --val-bg:#17291f; --int-bg:#2e1c1c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.7rem;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 10px;text-wrap:balance}
+p{margin:0}
+.lead{color:var(--muted);max-width:65ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.flow{display:flex;flex-direction:column;align-items:stretch}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:14px 16px}
+.num{font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--c);background:var(--cb);border-radius:4px;height:28px;display:flex;align-items:center;justify-content:center}
+.body{min-width:0;display:flex;flex-direction:column;gap:6px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.top h3{margin:0;font-size:1.02rem;font-weight:600}
+.tag{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--c);font-weight:600}
+.aula{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.body ul{margin:2px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.why{font-size:.88rem;color:var(--muted)}
+.arrow{height:26px;display:flex;justify-content:center;align-items:center;color:var(--muted);font-size:1.1rem}
+.loop{font-size:.82rem;color:var(--sel);background:var(--sel-bg);border:1px dashed var(--sel);border-radius:6px;padding:8px 12px;margin:8px 0 0 58px}
+.prep{--c:var(--prep);--cb:var(--prep-bg)} .sel{--c:var(--sel);--cb:var(--sel-bg)} .clu{--c:var(--clu);--cb:var(--clu-bg)} .val{--c:var(--val);--cb:var(--val-bg)} .int{--c:var(--int);--cb:var(--int-bg)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cmp > div{min-width:0;border-top:3px solid var(--c);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.cmp h3{margin:0;font-size:1rem}
+.small{font-size:.88rem;color:var(--muted)}
+code{font-family:var(--mono);font-size:.85em}
+@media (max-width:480px){.step{grid-template-columns:1fr}.num{width:44px}.loop{margin-left:0}}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>Pipeline do agrupamento</h1>
+    <p class="lead">Estabilidade de padrões comportamentais em homicidas seriais. Cada caixa é uma etapa, na ordem em que roda. A cor mostra o papel da etapa.</p>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--prep)"></i>Preparação dos dados</span>
+      <span><i class="dot" style="background:var(--sel)"></i>Seleção de variáveis</span>
+      <span><i class="dot" style="background:var(--clu)"></i>Agrupamento</span>
+      <span><i class="dot" style="background:var(--val)"></i>Validação</span>
+      <span><i class="dot" style="background:var(--int)"></i>Interpretação</span>
+    </div>
+  </header>
+
+  <div class="flow">
+    <div class="step prep"><div class="num">1</div><div class="body">
+      <div class="top"><h3>Base anonimizada</h3><span class="tag">Preparação</span></div>
+      <ul><li>4.863 homicidas seriais e 154 colunas, sem nomes, datas ou cidades.</li>
+      <li>População principal: os 4.077 que agiram sozinhos. Os 786 em equipe entram depois, como teste de sensibilidade.</li></ul>
+    </div></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+
+    <div class="step prep"><div class="num">2</div><div class="body">
+      <div class="top"><h3>Tratamento dos dados</h3><span class="tag">Preparação</span><span class="aula">Aula 1</span></div>
+      <ul><li><b>Limpeza:</b> "?" e 99 viram vazio, porque significam "não se sabe".</li>
+      <li><b>One-hot por grupo:</b> Kill Method (26 códigos) vira 6 colunas sim/não (arma de fogo, faca, estrangulamento, espancamento, veneno, asfixia). LocKilling vira 7.</li>
+      <li><b>Juntar raros:</b> os 6 comportamentos rituais (necrofilia, posar o corpo etc.) viram uma coluna.</li>
+      <li><b>Destino do corpo:</b> as 6 colunas viram uma categoria (exposto, escondido no local, movido, movido e escondido).</li>
+      <li><b>Vazios:</b> nada é inventado (sem imputação). Casos com mais de 30% das colunas vazias saem.</li>
+      <li><b>Normalização:</b> não é um passo separado, porque acontece dentro da distância de Gower (etapa 4).</li></ul>
+    </div></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+
+    <div class="step sel"><div class="num">3</div><div class="body">
+      <div class="top"><h3>Seleção: Filter</h3><span class="tag">Seleção</span><span class="aula">Aula 5</span></div>
+      <ul><li>Sai a coluna com mais de 30% de vazio.</li>
+      <li>Sai a coluna quase constante: menos de 5% ou mais de 90% de "sim".</li>
+      <li>Redundância: sai uma de cada par só se a correlação (phi) passar de 0,7 <b>e</b> as duas medirem a mesma coisa no dicionário.</li></ul>
+      <p class="why">Regras fixas, iguais para todas as colunas. A teoria só define quem é candidata: o que o homicida fez na cena do crime.</p>
+    </div></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+
+    <div class="step clu"><div class="num">4</div><div class="body">
+      <div class="top"><h3>Medir o quanto dois casos são parecidos: distância de Gower</h3><span class="tag">Agrupamento</span><span class="aula">Aula 1</span></div>
+      <ul><li>Para sim/não usa Jaccard: dois "não" não tornam os casos parecidos.</li>
+      <li>Para categorias usa Hamming: igual = 0, diferente = 1.</li>
+      <li>Para números usa Manhattan dividido pela amplitude, o que já normaliza.</li>
+      <li>A distância final é a média dessas comparações, de 0 (iguais) a 1 (totalmente diferentes).</li></ul>
+      <p class="why">Não é um método de agrupamento. É a régua que os métodos usam.</p>
+    </div></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+
+    <div class="step clu"><div class="num">5</div><div class="body">
+      <div class="top"><h3>Agrupar: hierárquico Ward e K-medoids</h3><span class="tag">Agrupamento</span><span class="aula">Aula 6</span></div>
+      <ul><li><b>Principal:</b> hierárquico aglomerativo com ligação de Ward. Começa com cada caso sozinho e vai juntando os mais parecidos.</li>
+      <li><b>Comparação:</b> K-medoids, que funciona como o K-Means, mas o centro de cada grupo é um caso real.</li>
+      <li>Roda de 2 a 8 grupos (k).</li></ul>
+    </div></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+
+    <div class="step val"><div class="num">6</div><div class="body">
+      <div class="top"><h3>Escolher o número de grupos (k)</h3><span class="tag">Validação</span><span class="aula">Aula 6 e 7</span></div>
+      <ul><li><b>Silhueta:</b> para cada caso, compara a distância até o próprio grupo com a distância até o grupo vizinho. Vai de −1 a 1. Quanto mais alta, mais separados e coesos os grupos.</li>
+      <li><b>Cotovelo:</b> o ponto em que aumentar k quase não reduz mais o custo.</li>
+      <li>Nenhum grupo pode ter menos de 5% dos casos.</li></ul>
+    </div></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+
+    <div class="step sel"><div class="num">7</div><div class="body">
+      <div class="top"><h3>Seleção: Wrapper (importância de cada variável)</h3><span class="tag">Seleção</span><span class="aula">Aula 5</span></div>
+      <ul><li>Tira uma variável, agrupa de novo e mede quanto os grupos mudaram (ARI) e quanto a silhueta caiu.</li>
+      <li>Repete para cada variável e monta um ranking de importância.</li>
+      <li>Variável com importância perto de zero sai.</li></ul>
+    </div></div>
+    <div class="loop">↺ Se alguma variável sair, volta para a etapa 4 e agrupa de novo só com as que ficaram.</div>
+    <div class="arrow" aria-hidden="true">↓</div>
+
+    <div class="step val"><div class="num">8</div><div class="body">
+      <div class="top"><h3>Validar os grupos</h3><span class="tag">Validação</span></div>
+      <ul><li><b>Baseline:</b> embaralha cada coluna e agrupa. Se a silhueta real for bem maior, os grupos não são acaso.</li>
+      <li><b>Bootstrap:</b> sorteia os casos de novo 50 a 100 vezes e vê se os mesmos grupos voltam. Mede com ARI e com o Jaccard de cada grupo.</li>
+      <li><b>Época:</b> agrupa os casos de antes de 1990 e testa se a mesma estrutura aparece depois de 1990. É o equivalente a treino e teste.</li>
+      <li><b>Região:</b> o mesmo para EUA × fora dos EUA.</li>
+      <li><b>Sensibilidade:</b> refaz com os casos em equipe e só com casos completos. Também compara Ward × K-medoids.</li></ul>
+      <p class="why">Esta etapa responde a pergunta do trabalho: os padrões são estáveis?</p>
+    </div></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+
+    <div class="step int"><div class="num">9</div><div class="body">
+      <div class="top"><h3>Interpretar os grupos</h3><span class="tag">Interpretação</span></div>
+      <ul><li><b>Perfil:</b> % de cada comportamento em cada grupo, comparado com o total.</li>
+      <li><b>Árvore de decisão:</b> aprende a prever o grupo a partir das variáveis e mostra as regras, por exemplo "usou veneno → grupo 4". Serve para explicar os grupos, não para escolher variáveis.</li>
+      <li><b>Biografia:</b> abuso na infância, QI, álcool, sexo do homicida e outras colunas que não formaram os grupos, usadas só para descrevê-los.</li>
+      <li><b>Comparação:</b> com organizado/desorganizado (FBI) e com o tipo de Aamodt, usando ARI e NMI.</li></ul>
+    </div></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+
+    <div class="step int"><div class="num">10</div><div class="body">
+      <div class="top"><h3>Resultados, Discussão e Conclusões</h3><span class="tag">Artigo</span></div>
+      <p>Tabelas e figuras de cada etapa, com média ± desvio-padrão e sementes fixas.</p>
+    </div></div>
+  </div>
+
+  <section class="panel">
+    <h2>São 2 métodos de agrupamento, não 3</h2>
+    <p class="small" style="margin-bottom:14px">Gower é a régua. Ward e K-medoids são os dois jeitos de formar grupos com essa régua.</p>
+    <div class="cmp">
+      <div class="clu"><h3>Hierárquico de Ward</h3>
+        <p class="small">Está na Aula 6, junto com as ligações simples, completa e média.</p>
+        <p>Começa com cada homicida sozinho. A cada passo, junta os dois grupos cuja união deixa o grupo menos espalhado. O resultado é uma árvore (dendrograma), que se corta na altura que dá k grupos.</p></div>
+      <div class="clu"><h3>K-medoids</h3>
+        <p class="small">É o K-Means da Aula 6 com uma troca.</p>
+        <p>No K-Means, o centro do grupo é a média, e a média de "sim/não" ou de categorias não faz sentido. No K-medoids, o centro é o homicida mais típico do grupo. O resto funciona igual: escolhe k centros, liga cada caso ao centro mais próximo e repete até estabilizar.</p></div>
+      <div class="val"><h3>Por que usar os dois</h3>
+        <p>Se dois métodos diferentes acham grupos parecidos (ARI alto entre eles), é mais um sinal de que os grupos existem nos dados e não são efeito do método.</p></div>
+    </div>
+  </section>
+</div>
+
+</body></html>

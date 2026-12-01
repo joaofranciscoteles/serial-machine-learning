@@ -1,0 +1,197 @@
+﻿order,column_name,codebook_name,description,documentation_source,match_status,data_type,allowed_values,missing_code,missing_count,missing_percent,unique_count,unit_of_analysis,notes
+1,Number,ID Number,Number,Codes,renamed,text,,,0,0.0,5986,,
+2,Name,Name,Name,Codes,exact,text,,,0,0.0,5972,,
+3,Prison ID,Prison ID,Prison ID,Codes,exact,text,,,2954,49.3,2052,,
+4,Alias or AKA,,Alias,Codes,position_review,text,,,5697,95.2,289,,Correspondência inferida pela posição e descrição; requer revisão humana.
+5,Type of Killer,Type of Killer,Type of Killer,Codes,exact,text,,,1,0.0,71,,
+6,Sex,Sex,Gender 1=male 2=female,Codes,exact,integer,,,0,0.0,2,,
+7,Race,Race,Race 1=White 2=Black 3=Hisp 4=Asian 5=Native American 6=Aboriginal 9=MENA 8=NHPI,Codes,exact,integer,,,38,0.6,8,,
+8,WhiteMale,WhiteMale,"Is the killer a white male?  0=No, 1= Yes",Codes,exact,text,,,37,0.6,3,,
+9,WhiteMale20s,WhiteMale20s,"At the time of the first kill, was the serial killer a white, male in his mid to late 20s  0=no, 1 = yes",Codes,exact,text,,,119,2.0,3,,
+10,NumVics,NumVics,Number of Victims,Codes,exact,integer,,,66,1.1,80,,
+11,Region,,,,not_documented,text,,,0,0.0,31,,Coluna presente em Data sem descrição direta em Codes.
+12,Country,country,country,Codes,renamed,text,,,0,0.0,186,,
+13,State,state,state or province,Codes,renamed,text,,,524,8.8,1219,,
+14,County,County,County,Codes,exact,text,,,1574,26.3,2249,,
+15,City,City,City,Codes,exact,text,,,570,9.5,3424,,
+16,US,US,Did the killer operate in the U.S.,Codes,exact,integer,,,0,0.0,2,,
+17,birthyear,birthyear,birth year,Codes,exact,integer,,,421,7.0,235,,
+18,BirthDate,BirthDate,Birth Date,Codes,exact,text,,,2491,41.6,3254,,
+19,Birth Decade,,,,not_documented,integer,,,427,7.1,43,,Coluna presente em Data sem descrição direta em Codes.
+20,Birth Month,,,,not_documented,integer,,,2477,41.4,12,,Coluna presente em Data sem descrição direta em Codes.
+21,Birth Day,,,,not_documented,integer,,,2508,41.9,31,,Coluna presente em Data sem descrição direta em Codes.
+22,Birth Place,Birth Place,Place of Birth,Codes,exact,text,,,3118,52.1,1705,,
+23,Birth State,,,,not_documented,text,,,4222,70.5,115,,Coluna presente em Data sem descrição direta em Codes.
+24,Age1stKill,Age1stKill,Age at first kill in series,Codes,exact,integer,,,505,8.4,66,,
+25,AgeLastKill,AgeLastKill,Age at last kill in series,Codes,exact,integer,,,472,7.9,71,,
+26,Age Group,Age Group,Age Group,Codes,exact,integer,,,489,8.2,9,,
+27,Mid to Late 20s,Mid to Late 20s,At the time of the first kill was the killer in his/her mid to late 20s,Codes,exact,integer,,,483,8.1,3,,
+28,DateFirst,DateFirst,Date of First Kill in Series,Codes,exact,text,,,175,2.9,3917,,
+29,DateFinal,DateFinal,Date of Final Kill in Series,Codes,exact,text,,,86,1.4,4234,,
+30,Victim Code,Victim Code,Victim Code (see Victim Code tab),Codes; Victim Codes,exact,text,,,1072,17.9,108,,Interpretar a hierarquia na aba Victim Codes.
+31,Aamodt Code,Aamodt Code,Aamodt Type Code (see Profile Code tab),Codes; Profile Codes,exact,numeric,,,563,9.4,62,,Interpretar a hierarquia na aba Profile Codes.
+32,Aamodt Type,Aamodt Type,Aamodt Type Description,Codes; Profile Codes,exact,text,,,565,9.4,108,,Interpretar a hierarquia na aba Profile Codes.
+33,Height in Inches,Height,Height in Inches,Codes,renamed,integer,,,4409,73.7,24,,
+34,Raised,Raised,Raised 1=Both Birth 2=Birth mom 3=Birth dad 4=Adopted 5=Relative 6=Foster 7=Orphanage 8=Abandoned 9=Birth+step 10=Step  11-Non-relative,Codes,exact,text,,,4438,74.1,25,,
+35,FamEvent,FamEvent,Family Event 1=stay with family 2=divorce 3=death of parent 4=ran away 5=arrested 6=married 7=abandoned 8=parents arrested,Codes,exact,numeric,,,5696,95.2,9,,
+36,AgeEvent,AgeEvent,Age that family event occurred,Codes,exact,text,,,5714,95.5,32,,
+37,Rasied2,Rasied2,Raised 2 0=birth parent 1=adopted  2=relative 3=foster 4=orphanage 5=abandoned 6-Non-relative,Codes,exact,integer,,,3894,65.1,7,,
+38,BirthRank,BirthRank,birth rank,Codes,exact,integer,,,5101,85.2,16,,
+39,BirthCat,BirthCat,birth category  1=oldest 2=middle 3=youngest 4=only,Codes,exact,integer,,,5043,84.2,4,,
+40,NumSibs,BirthCat,number of siblings,Codes,position_review,integer,,,4946,82.6,19,,Correspondência inferida pela posição e descrição; requer revisão humana.
+41,SchoolProb,NumSibs,problems in school 1=yes     0=no,Codes,position_review,integer,,,5504,91.9,2,,Correspondência inferida pela posição e descrição; requer revisão humana.
+42,Teased/Bullied,Teased,teased/bullied in school  1=yes 0=no,Codes,renamed,integer,,,5662,94.6,2,,
+43,Educ,Educ,educational level at time of first murder,Codes,exact,integer,,,5025,83.9,20,,
+44,Degree,Degree,Degree,Codes,exact,text,,,5343,89.3,55,,
+45,Educ Level at time of first kill,,,,not_documented,text,,,5384,89.9,14,,Coluna presente em Data sem descrição direta em Codes.
+46,IQ1,IQ1,IQ 1 (IQ either closest to time of arrest or the one deemed most reliable),Codes,exact,integer,,,5662,94.6,89,,
+47,IQ2,IQ2,IQ time 2 (A second measure of IQ),Codes,exact,text,,,5885,98.3,53,,
+48,VerbalIQ,VerbalIQ,Verbal IQ,Codes,exact,integer,,,5942,99.3,28,,
+49,PerfIQ,PerfIQ,Peform IQ,Codes,exact,integer,,,5944,99.3,32,,
+50,Military,Military,Military?   0=no       1 = yes,Codes,exact,integer,,,2720,45.4,2,,
+51,Branch,Branch,1=Army 2= Navy 3=Air 4=Marines 5=coast,Codes,exact,integer,,,2775,46.4,6,,
+52,Combat,Combat,Saw combat duty? 0=no 1=yes,Codes,exact,integer,,,2993,50.0,2,,
+53,Killed,Killed,Killed enemy during service?,Codes,exact,integer,,,3054,51.0,2,,
+54,AppliedCop,AppliedCop,applied to be a cop?,Codes,exact,integer,,,5138,85.8,2,,
+55,WorkedCop,WorkedCop,Worked in Law Enforcement? 0=No  1=Police 2=Corrections  3=Security Guard 4=military police,Codes,exact,integer,,,83,1.4,5,,
+56,Fired,Fired,Fired from previous jobs? 0=No 1=Yes,Codes,exact,integer,,,5834,97.5,2,,
+57,Attrac,Attrac,Physical Attrac. 1=yes 2=no 3=neither,Codes,exact,integer,,,5663,94.6,4,,
+58,Physical Disability,PhyDef,Physical  disability 1=yes 0=no,Codes,renamed,integer,,,5501,91.9,2,,
+59,Speech Disability,SpchDef,Speech disability 1=yes     0 =no,Codes,renamed,integer,,,5575,93.1,2,,
+60,XYY,XYY,XYY   1=yes     0=no,Codes,exact,text,,,5809,97.0,3,,
+61,BrainAb,BrainAb,brain abnormalities 1=yes 0=no,Codes,exact,integer,,,5595,93.5,2,,
+62,Chem,Chem,Exposure to chemicals 0=none 1=lead 2=other,Codes,exact,integer,,,5809,97.0,3,,
+63,HeadInj,HeadInj,Head injuries 1=yes 0=no,Codes,exact,integer,,,5624,94.0,2,,
+64,Police Groupie,Police Groupie,police groupie  1=yes 0=no,Codes,exact,integer,,,5674,94.8,2,,
+65,BedWet,BedWet,Bed wetting 1=yes   0=no,Codes,exact,integer,,,5724,95.6,2,,
+66,Animal,Animal,animal torture  1=yes   0=no,Codes,exact,integer,,,5565,93.0,2,,
+67,Fire,Fire,fire setting  1= yes 0=no,Codes,exact,integer,,,5586,93.3,2,,
+68,Any Triad,,,,not_documented,integer,,,5604,93.6,2,,Coluna presente em Data sem descrição direta em Codes.
+69,All Triad,,,,not_documented,integer,,,5630,94.1,2,,Coluna presente em Data sem descrição direta em Codes.
+70,PsychAbuse,PsychAbuse,Psychologically abused as a child?          0=no 1=yes,Codes,exact,integer,,,5295,88.5,2,,
+71,PhysAbuse,PhysAbuse,killer physically abused,Codes,exact,integer,,,5224,87.3,2,,
+72,SexAbuse,SexAbuse,killer sexually abused,Codes,exact,integer,,,5272,88.1,2,,
+73,AnyAbuse,,,,not_documented,integer,,,5091,85.0,2,,Coluna presente em Data sem descrição direta em Codes.
+74,ParMarSta,ParMarSta,parents marital status 1married 2=divorced 3=single 4=widow,Codes,exact,integer,,,5618,93.9,4,,
+75,DadStable,DadStable,father work stable 1=yes   2=no 3=unknown 4=criminal,Codes,exact,integer,,,5576,93.2,5,,
+76,MomStable,MomStable,Mother work stable 1=housewife 2stable3=nonstable4=unknown,Codes,exact,integer,,,5679,94.9,5,,
+77,DadSA,DadSA,substance abuse father 0=none 1=alcohol 2=drugs 4=both  5=unknown,Codes,exact,integer,,,5571,93.1,5,,
+78,MomSA,MomSA,substance abuse Mother 0=None 1=alcohol 2=drugs 4=both 5=unknown,Codes,exact,integer,,,5628,94.0,5,,
+79,Killer abuse alcohol,Killer abuse alcohol,killer abuse alcohol 1=yes 0=no,Codes,exact,integer,,,5162,86.2,2,,
+80,Killer abuse drugs,Killer abuse drugs,Killer abused drugs   1=yes 0=no,Codes,exact,integer,,,4957,82.8,2,,
+81,Married?,Married?,Killer married 1=yes 0=no,Codes,exact,integer,,,2415,40.3,2,,
+82,Marital Status,Marital Status,Marital Status 1=Single 2=Married 3=Separated 4=Divorced 5= Widowed 6=engaged,Codes,exact,integer,,,2851,47.6,7,,
+83,Number of Children,Number of Children,Number of children,Codes,exact,integer,,,4407,73.6,15,,
+84,LivChild,LivChild,Live with Children,Codes,exact,integer,,,5518,92.2,4,,
+85,LiveWith,LiveWith,Lives with       0=self 1=spouse 2=lover 3=friend 4=mother 5=other family,Codes,exact,text,,,5635,94.1,11,,
+86,Sexual Orientation,Sexual Orientation,"sexual orientation of killer 1=hetero 2=Gay/Lesbian, 3=Bisexual 4=Transgender",Codes,exact,integer,,,1919,32.1,4,,
+87,Occupation,Occupation,Job held during series,Codes,exact,text,,,3779,63.1,745,,
+88,Broad Occupation,,,,not_documented,text,,,4028,67.3,65,,Coluna presente em Data sem descrição direta em Codes.
+89,SOC Code,,,,not_documented,text,,,5124,85.6,118,,Coluna presente em Data sem descrição direta em Codes.
+90,Previous Arrests,Previous Arrests,Previous arrest 1=yes 0=no,Codes,exact,integer,,,3298,55.1,2,,
+91,Previous jail or prison time,Previous jail or prison time,Spent time in jail or prison prior to killing 1=yes 0=no,Codes,exact,integer,,,3288,54.9,2,,
+92,AgeKill,AgeKill,age at first kill (could be prior to the series),Codes,exact,integer,,,524,8.8,66,,
+93,AgeSeries,AgeSeries,age of first kill in series,Codes,exact,integer,,,525,8.8,66,,
+94,Killed Prior to Series,Killed Prior to Series,Killed prior to the start of the series?  0 = no   1 = yes (first kill 10+ years prior to first in series),Codes,exact,integer,,,307,5.1,2,,
+95,Kill Method,Kill Method,"method used in killings   1=Bludgeon, 2=gun, 3=poison, 4=stabbing 5=strangulation 6=pills 7=bomb 8=suffication 9=gassed 10=drown    11=fire  12=starved/neglect  13=shaken 14 = Axed 15=hanging 16 = ordered the killing, 17 staged accident, 18 ran over, 19 pushed over cliff/stairs, 20 abandonded, 21 alcohol poisoning, 22 drug overdose, 23 electrocution, 24=broken neck, 25 withdrew treatment, 26 buried alive, 99 Unknown bodies not found",Codes,exact,text,,,578,9.7,157,,
+96,Kill with Hands,Kill with Hands,"Kill with Hands? Yes if method codes 1, 4, 5, 8, 10, 13, or 14",Codes,exact,text,,,525,8.8,5,,
+97,Weapon,Weapon,"Weapon  0 = none 1= found 3=brought 4= some found, some brought",Codes,exact,integer,,,2531,42.3,5,,
+98,Gun,Gun,Gun 0=None 1=Handgun 2=Rifle 3=Shotgun,Codes,exact,text,,,2282,38.1,11,,
+99,Partner,Partner,Killer have partner? 0=No 1=Yes,Codes,exact,integer,,,235,3.9,2,,
+100,Method Description,Method Description,,,exact,text,,,606,10.1,191,,
+101,Single Killing Method,,,,not_documented,text,,,637,10.6,34,,Coluna presente em Data sem descrição direta em Codes.
+102,Same Killing Method,,,,not_documented,integer,,,639,10.7,2,,Coluna presente em Data sem descrição direta em Codes.
+103,PartName,PartName,Name of Partner,Codes,exact,text,,,4711,78.7,541,,
+104,Partner Relation,Partner Relation,Relationship to Partner,Codes,exact,text,,,698,11.7,97,,
+105,PartSex,PartSex,Partner's Sex 1=Male 2=Female,Codes,exact,text,,,4985,83.3,6,,
+106,VicSex,VicSex,Sex of victim 1=Men 2=Women 3=Both,Codes,exact,integer,,,424,7.1,4,,
+107,# Male,# Male,Number of men killed,Codes,exact,integer,,,552,9.2,46,,
+108,# Female,# Female,Number of women killed,Codes,exact,integer,,,574,9.6,49,,
+109,Race of Victim,Race of Victim,Race of victim 1=white 2=black 3=hisp 4=asian 5=nat american 6=aboriginal  7 = two or more races 8=NHPI,Codes,exact,integer,,,444,7.4,9,,
+110,# White,# White,Number of White victims,Codes,exact,integer,,,457,7.6,54,,
+111,# Black,# Black,Number of Black victims,Codes,exact,integer,,,501,8.4,30,,
+112,# Hisp,# Hisp,Number of Hispanic victims,Codes,exact,integer,,,522,8.7,39,,
+113,#Asian,#Asian,Number of Asian Victims,Codes,exact,integer,,,552,9.2,43,,
+114,NatAm,NatAm,Number of Native American Victims,Codes,exact,integer,,,444,7.4,9,,
+115,# Mid East/Nor Afr,,,,not_documented,integer,,,5783,96.6,21,,Coluna presente em Data sem descrição direta em Codes.
+116,NHPI,,Number of NHPI victims,Codes,position_review,integer,,,1855,31.0,7,,Correspondência inferida pela posição e descrição; requer revisão humana.
+117,Same Race & Sex,,,,not_documented,integer,,,626,10.5,2,,Coluna presente em Data sem descrição direta em Codes.
+118,"Same race, sex, age",,,,not_documented,integer,,,890,14.9,2,,Coluna presente em Data sem descrição direta em Codes.
+119,Adult Victim,VicAgeAdult,Were any victims adults 0 = no  1 = yes,Codes,renamed,integer,,,281,4.7,3,,
+120,Teen Victim,,Were any victims teens 0 = no  1 = yes,Codes,position_review,integer,,,913,15.3,2,,Correspondência inferida pela posição e descrição; requer revisão humana.
+121,ChildVictim,ChildVictim,Were any victims children  0 = no  1 = yes,Codes,exact,integer,,,380,6.3,2,,
+122,Actual Ages,Actual Ages,Actual ages of victims,Codes,exact,text,,,1070,17.9,3555,,
+123,Primary Victim Age,VicAge,age of victims 1=infants 2=toddlers 3 youths 4=teens 5=young adult 6=middle age 7=elderly 8=mixed,Codes,renamed,text,,,749,12.5,8,,
+124,GetToCrime,GetToCrime,How did killer get to the crime? 1=Walked 2=Biked 3=Bus/Metro 4=Drove,Codes,exact,text,,,5819,97.2,10,,
+125,LocAbduct,LocAbduct,location of abduction 1=victim home  2=killer's home 3=street 4=woods 5=vehicle    6=hospital    7=hotel  8 = business 9 =prison,Codes,exact,text,,,4425,73.9,29,,
+126,LocKilling,LocKilling,location of crime 1=victim home  2=killer's home 3=street 4=woods 5=vehicle    6=hospital    7=hotel  8 = business 9 =prison 10 = abandoned building 11 = school 12 = Public Park 13 = Apartment complex 14=Cemetary 15=Vacant field/lot 16 = sports field 17 = Beach 18 = Other person's home 19 = Railroad Yard/Tracks 20 = Military Base 21 = Boat 22 = Remote road 23 = Church 24 - Public Transportation,Codes,exact,text,,,1536,25.7,277,,
+127,Sexual Assault,Rape,"Rape? 1=yes, 0=no",Codes,renamed,integer,,,506,8.5,2,,
+128,Torture,Torture,victim torture 1=yes 0=no,Codes,exact,integer,,,1009,16.9,2,,
+129,Sought victim to kill,Sought victim to kill,Went Looking for someone to kill? 1= yes 0 = no 2 = mixed,Codes,exact,text,,,868,14.5,3,,
+130,Overkill,Overkill,Overkill? 1=yes   0 = no,Codes,exact,integer,,,1312,21.9,2,,
+131,Quick,Quick,"Quick, efficient kill?       1= yes    0 = no",Codes,exact,integer,,,1919,32.1,2,,
+132,Blindfold,Blindfold,Used blindfold  1=yes 0= No,Codes,exact,integer,,,1617,27.0,2,,
+133,Bound,Bound,Bound victim?       1= yes    0 = no,Codes,exact,integer,,,1419,23.7,2,,
+134,Mutilate,Mutilate,victim mutilated 1=yes 0=no,Codes,exact,integer,,,817,13.6,2,,
+135,Totem,Totem,Totem taken 1=yes 0=no,Codes,exact,integer,,,4297,71.8,2,,
+136,Necrophilia,SexDeath,sex with body after death? 1=yes 0=no,Codes,renamed,text,,,369,6.2,3,,
+137,AteBody,AteBody,Ate part of the body 1=yes 0=no,Codes,exact,integer,,,358,6.0,2,,
+138,DrankBlood,DrankBlood,Drank blood of victim 1=yes 0=no,Codes,exact,integer,,,364,6.1,2,,
+139,Posed,Posed,Posed the body? 1=Yes 0 = No,Codes,exact,integer,,,407,6.8,2,,
+140,Body Totem,Body Totem,Took body part as totem? 1=yes 0= no,Codes,exact,integer,,,482,8.1,2,,
+141,Item Totem,Item Totem,Took personal item as totem? 1=yes    0 = no,Codes,exact,integer,,,5044,84.3,2,,
+142,News,News,followed crime in news 1=yes 0=no,Codes,exact,integer,,,5669,94.7,2,,
+143,BodyLeft,BodyLeft,"Body left at scene, no attempt to hide",Codes,exact,integer,,,895,15.0,2,,
+144,LeftHidden,LeftHidden,"Body left at scene, hidden",Codes,exact,integer,,,973,16.3,2,,
+145,LeftBuried,LeftBuried,"Body left at scene, burried",Codes,exact,integer,,,934,15.6,2,,
+146,Moved,Moved,"Body moved, no attempt to hide",Codes,exact,integer,,,985,16.5,2,,
+147,MovedHide,MovedHide,"Body moved, attempt to hide",Codes,exact,integer,,,938,15.7,2,,
+148,MovedBuried,MovedBuried,"Body moved, burried",Codes,exact,integer,,,929,15.5,2,,
+149,Placed in body of water,,,,not_documented,integer,,,1337,22.3,2,,Coluna presente em Data sem descrição direta em Codes.
+150,Body Burned,,,,not_documented,integer,,,1315,22.0,2,,Coluna presente em Data sem descrição direta em Codes.
+151,Dismembered,CutUp,"Body cut up, disposed of",Codes,renamed,integer,,,777,13.0,2,,
+152,TakenHome,TakenHome,"Body moved, taken home",Codes,exact,integer,,,830,13.9,2,,
+153,DisorPoints,DisorPoints,Disorganized Points,Codes,exact,integer,,,4229,70.6,4,,
+154,OrgDis,OrgDis,1=organized 2=disorganized 3=mixed,Codes,exact,integer,,,3886,64.9,4,,
+155,Mental,Mental,mental illness 1=yes 0=no,Codes,exact,integer,,,4775,79.8,2,,
+156,MentalFac,MentalFac,Spent time in mental health facility prior to killings? 0=no 1=yes,Codes,exact,integer,,,3716,62.1,2,,
+157,Psychological Diagnosis,Psychological Diagnosis,Psychological Diagnosis,Codes,exact,text,,,5525,92.3,143,,
+158,Date Arrested,Date Arrested,date arrested,Codes,exact,text,,,1445,24.1,3224,,
+159,Killed inmate or guard in Prison,Killed inmate or guard in Prison,"Killed an inmate, guard, or corrections employee after incarceration  0=no  1=yes",Codes,exact,integer,,,291,4.9,2,,
+160,Social Media,WantAds,Attracted victims using want ads/social media 0=no  1=yes,Codes,renamed,integer,,,117,2.0,2,,
+161,Confessed,Confessed,"Confessed 0=no  1=yes  2=yes, then recanted 3=yes, after sentencing 4=yes, to inmates 5=yes, to non-legal party 6 = plead no contest 7=confessed to being there but not killing  8=plead GBMI",Codes,exact,integer,,,1119,18.7,8,,
+162,NGRI,NGRI,"NGRI       0=didn't plead, 1=unsuccessful, 2=successful 3=no plea, place in asylum 4=plead then withdrew 5=worked for earlier murder but not recent 6=incompetent to stand trial 7=Worked for most recent but not earlier",Codes,exact,integer,,,643,10.7,10,,
+163,Sentence,Sentence,"sentence 1=NGRI 2=life 3=death 3.1=death communted to life 4=aquitted 5=died prior to trial 6=GBMI 7=Guilty sent to forensic 8=not competent 9=hospital prior to trial 10=not prosecuted, 11=escaped prior to trial, 12=lynched prior to trial, 14 = hung jury",Codes,exact,text,,,724,12.1,104,,
+164,Verdict,,"Verdict 0=not guilty 1 = guilty 3 = acquitted 4 = ngri 5 = GBMI 6= guility of other crime 7 =no trial 8= guilty of being an accessory 9=Has not been apprehended, 10 guilty in first trial, not guilty is appeal, 11 = Hung jury 12 = Incompetent to stand trial",Codes,position_review,integer,,,719,12.0,12,,Correspondência inferida pela posição e descrição; requer revisão humana.
+165,Exec,Exec,executed 1=yes 0=no,Codes,exact,integer,,,1264,21.1,2,,
+166,DateDeath,DateDeath,date of death,Codes,exact,text,,,3958,66.1,1871,,
+167,Suicide,Suicide,committed suicide 0=no 1=yes 2=attempted,Codes,exact,integer,,,3976,66.4,3,,
+168,DeathMeth,DeathMeth,"Method of death 1=legal execution 2=killed in prison 3=killed by police 4=natural causes 5=killed by accomplace 6=suicide 7=killed by others 8=killed by potential victim 9 = accident, 10=lynched",Codes,exact,integer,,,4101,68.5,10,,
+169,Current Status,,,,not_documented,text,,,605,10.1,19,,Coluna presente em Data sem descrição direta em Codes.
+170,Post-Final Murder Parole/Release Date,,,,not_documented,text,,,5937,99.2,49,,Coluna presente em Data sem descrição direta em Codes.
+171,Suspected Deaths,Suspected Deaths,# of Suspected Deaths,Codes,exact,integer,,,71,1.2,82,,
+172,Confessed Deaths,Confessed Deaths,# of Confessed Deaths,Codes,exact,integer,,,1357,22.7,70,,
+173,Convicted Deaths,Convicted Deaths,# of Convicted Deaths,Codes,exact,integer,,,743,12.4,48,,
+174,Years Between First and Last,Years Between First and Last,Years between first and last kill in series,Codes,exact,integer,,,201,3.4,54,,
+175,YearFirst,YearFirst,Year of First Kill in Series,Codes,exact,integer,,,180,3.0,221,,
+176,YearFinal,YearFinal,Year of Last Kill in Series,Codes,exact,integer,,,88,1.5,221,,
+177,2020,,,,not_documented,integer,,,11,0.2,2,,Coluna presente em Data sem descrição direta em Codes.
+178,2010,,,,not_documented,integer,,,33,0.6,2,,Coluna presente em Data sem descrição direta em Codes.
+179,2000,,,,not_documented,integer,,,49,0.8,2,,Coluna presente em Data sem descrição direta em Codes.
+180,1990,,,,not_documented,integer,,,41,0.7,2,,Coluna presente em Data sem descrição direta em Codes.
+181,1980,,,,not_documented,integer,,,38,0.6,2,,Coluna presente em Data sem descrição direta em Codes.
+182,1970,,,,not_documented,integer,,,40,0.7,2,,Coluna presente em Data sem descrição direta em Codes.
+183,1960,,,,not_documented,integer,,,39,0.7,2,,Coluna presente em Data sem descrição direta em Codes.
+184,1950,,,,not_documented,integer,,,37,0.6,2,,Coluna presente em Data sem descrição direta em Codes.
+185,1940,,,,not_documented,integer,,,37,0.6,2,,Coluna presente em Data sem descrição direta em Codes.
+186,1930,,,,not_documented,integer,,,39,0.7,2,,Coluna presente em Data sem descrição direta em Codes.
+187,1920,,,,not_documented,integer,,,42,0.7,2,,Coluna presente em Data sem descrição direta em Codes.
+188,1910,,,,not_documented,integer,,,41,0.7,2,,Coluna presente em Data sem descrição direta em Codes.
+189,1900,,,,not_documented,integer,,,44,0.7,2,,Coluna presente em Data sem descrição direta em Codes.
+190,Century Started,,,,not_documented,text,,,31,0.5,12,,Coluna presente em Data sem descrição direta em Codes.
+191,Decade Started,,,,not_documented,text,,,58,1.0,42,,Coluna presente em Data sem descrição direta em Codes.
+192,Other information,,,,not_documented,text,,,5579,93.2,279,,Coluna presente em Data sem descrição direta em Codes.
+193,Nickname,,,,not_documented,text,,,5908,98.7,59,,Coluna presente em Data sem descrição direta em Codes.
+194,Organizational,,,,not_documented,integer,,,71,1.2,3,,Coluna presente em Data sem descrição direta em Codes.
+195,FrequencyCategory,,,,not_documented,text,,,102,1.7,10,,Coluna presente em Data sem descrição direta em Codes.
+196,Parole Comment,,,,not_documented,text,,,4956,82.8,16,,Coluna presente em Data sem descrição direta em Codes.

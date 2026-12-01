@@ -1,0 +1,19 @@
+variavel,entra_no_agrupamento,motivo
+Sexual Assault,sim,"prevalência 34.8%, ausência 7.7%"
+Torture,sim,"prevalência 7.8%, ausência 15.7%"
+Overkill,sim,"prevalência 17.3%, ausência 21.1%"
+Quick,não,ausência 30.5% > 30%
+Blindfold,não,prevalência 1.1% < 5%
+Bound,sim,"prevalência 14.7%, ausência 22.1%"
+Mutilate,sim,"prevalência 8.7%, ausência 12.4%"
+Necrophilia,não,prevalência 3.4% < 5%
+Posed,não,prevalência 1.7% < 5%
+BodyLeft,sim,"prevalência 78.5%, ausência 14.2%"
+LeftHidden,sim,"prevalência 9.4%, ausência 15.4%"
+Moved,sim,"prevalência 7.8%, ausência 15.7%"
+Dismembered,sim,"prevalência 6.8%, ausência 12.3%"
+TakenHome,não,prevalência 1.1% < 5%
+Body Burned,sim,"prevalência 5.6%, ausência 20.9%"
+OrgDis,reservada para comparação externa,tipologia prévia (validação externa); ausência 68.5% na população
+Aamodt Type,reservada para comparação externa,tipologia prévia (validação externa); ausência 9.3% na população
+Victim Code,reservada para comparação externa,tipologia prévia (validação externa); ausência 17.1% na população

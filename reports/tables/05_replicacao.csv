@@ -1,0 +1,5 @@
+divisao,sentido,casos_A,casos_B,ARI
+período,antes de 1990 → 1990 ou depois,2067,1330,0.655
+período,1990 ou depois → antes de 1990,1330,2067,0.665
+região,EUA → fora dos EUA,2427,1019,0.594
+região,fora dos EUA → EUA,1019,2427,0.604

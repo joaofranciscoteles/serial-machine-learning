@@ -1,0 +1,5 @@
+verificacao,n_exibido
+AgeLastKill < Age1stKill,<10
+YearFinal < YearFirst,<10
+Number duplicado (linhas envolvidas),0
+Years Between ≠ YearFinal − YearFirst,<10

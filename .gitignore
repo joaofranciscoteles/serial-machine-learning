@@ -1,0 +1,25 @@
+# Dados confidenciais ou derivados da base (mesmo anonimizados, não vão para o Git)
+data/restricted/**
+data/anonimizada/**
+data/intermediario/**
+reports/private/**
+
+# Segredos e arquivos locais
+.env
+.env.*
+*.key
+*.pem
+
+# Python e notebooks
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,26 @@
+variavel,tipo,ausencia_%,resumo,entra,motivo
+Sexual Assault,bin,7.7,34.8% de sim,True,passou nos filtros
+Torture,bin,15.7,7.8% de sim,True,passou nos filtros
+Overkill,bin,21.2,17.3% de sim,True,passou nos filtros
+Quick,bin,30.5,18.2% de sim,False,ausência 30% > 30%
+Blindfold,bin,25.0,1.1% de sim,False,rara (< 5% de sim)
+Bound,bin,22.1,14.7% de sim,True,passou nos filtros
+Mutilate,bin,12.4,8.7% de sim,True,passou nos filtros
+Placed in body of water,bin,21.4,6.1% de sim,True,passou nos filtros
+Body Burned,bin,20.9,5.6% de sim,True,passou nos filtros
+Dismembered,bin,12.3,6.8% de sim,True,passou nos filtros
+ritual_parafilia,bin,14.3,7.8% de sim,True,passou nos filtros
+destino_corpo,cat,13.8,4 categorias; a maior tem 61%,True,passou nos filtros
+met_arma_fogo,bin,8.9,40.1% de sim,True,passou nos filtros
+met_faca_machado,bin,8.9,31.8% de sim,True,passou nos filtros
+met_estrangulamento,bin,8.9,30.9% de sim,True,passou nos filtros
+met_espancamento,bin,8.9,22.4% de sim,True,passou nos filtros
+met_veneno_drogas,bin,8.9,8.2% de sim,True,passou nos filtros
+met_asfixia_afogamento,bin,8.9,5.2% de sim,True,passou nos filtros
+met_outros,bin,8.9,2.5% de sim,False,rara (< 5% de sim)
+mesmo_metodo,cat,9.9,2 categorias; a maior tem 64%,True,passou nos filtros
+sexo_vitimas,cat,6.3,3 categorias; a maior tem 38%,True,passou nos filtros
+Adult Victim,bin,4.0,92.8% de sim,False,quase constante (> 90% de sim)
+Teen Victim,bin,14.4,17.9% de sim,True,passou nos filtros
+ChildVictim,bin,5.3,16.9% de sim,True,passou nos filtros
+tipo_vitima,cat,17.0,8 categorias; a maior tem 27%,True,passou nos filtros

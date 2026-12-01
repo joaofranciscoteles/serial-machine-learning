@@ -1,0 +1,65 @@
+rotulo_normalizado,n,base,equipe,organizacional,incerto,nao_executor,spree_misto,euthanasia,dois_eventos,proposta_principal,variante_com_equipe,motivo
+serial,2326,serial,False,False,False,False,False,False,False,True,True,incluído
+serial - two murders,1267,serial,False,False,False,False,False,False,True,True,True,incluído
+serial - team,530,serial,True,False,False,False,False,False,False,False,True,equipe (só na proposta principal)
+serial - two events,344,serial,False,False,False,False,False,False,True,True,True,incluído
+serial - suspected,242,serial,False,False,True,False,False,False,False,False,False,status incerto
+serial - organizational - gang,166,serial,False,True,False,False,False,False,False,False,False,organizacional
+serial - team - two murders,160,serial,True,False,False,False,False,False,True,False,True,equipe (só na proposta principal)
+serial - accused,117,serial,False,False,True,False,False,False,False,False,False,status incerto
+serial - organizational - drug enterprise,84,serial,False,True,False,False,False,False,False,False,False,organizacional
+serial - team - two events,78,serial,True,False,False,False,False,False,True,False,True,equipe (só na proposta principal)
+serial - two murders - suspected,77,serial,False,False,True,False,False,False,True,False,False,status incerto
+serial - two murders + attempts,75,serial,False,False,False,False,False,False,True,True,True,incluído
+spree - team,57,spree,True,False,False,False,False,False,False,False,False,spree
+serial - two murders + one attempt,56,serial,False,False,False,False,False,False,True,True,True,incluído
+serial - organizational - criminal enterprise,54,serial,False,True,False,False,False,False,False,False,False,organizacional
+serial - organizational - cult,43,serial,False,True,False,False,False,False,False,False,False,organizacional
+serial - organizational,43,serial,False,True,False,False,False,False,False,False,False,organizacional
+spree,42,spree,False,False,False,False,False,False,False,False,False,spree
+serial - self-proclaimed,35,serial,False,False,True,False,False,False,False,False,False,status incerto
+awaiting confirmation,34,outro,False,False,True,False,False,False,False,False,False,outro/vazio
+serial - two murders - accused,22,serial,False,False,True,False,False,False,True,False,False,status incerto
+spree - two murders,15,spree,False,False,False,False,False,False,True,False,False,spree
+serial - team - suspected,13,serial,True,False,True,False,False,False,False,False,False,status incerto
+serial - team - accused,12,serial,True,False,True,False,False,False,False,False,False,status incerto
+serial - two events - suspected,<10,serial,False,False,True,False,False,False,True,False,False,status incerto
+serial - team - accomplice,<10,serial,True,False,False,False,False,False,False,False,True,equipe (só na proposta principal)
+serial - two events + attempts,<10,serial,False,False,False,False,False,False,True,True,True,incluído
+serial - two murders - team,<10,serial,True,False,False,False,False,False,True,False,True,equipe (só na proposta principal)
+serial - two events - accused,<10,serial,False,False,True,False,False,False,True,False,False,status incerto
+serial - ordered others,<10,serial,False,False,False,True,False,False,False,False,False,não executor/eutanásia
+serial - perhaps mythical,<10,serial,False,False,True,False,False,False,False,False,False,status incerto
+spree - team - two murders,<10,spree,True,False,False,False,False,False,True,False,False,spree
+serial - team - spree,<10,serial,True,False,False,False,True,False,False,False,False,spree
+sold poison,<10,outro,False,False,False,True,False,False,False,False,False,outro/vazio
+serial - team - two murders - suspected,<10,serial,True,False,True,False,False,False,True,False,False,status incerto
+serial - team - two murders - accused,<10,serial,True,False,True,False,False,False,True,False,False,status incerto
+serial - team - two murders + one attempt,<10,serial,True,False,False,False,False,False,True,False,True,equipe (só na proposta principal)
+serial - team - two events - accused,<10,serial,True,False,True,False,False,False,True,False,False,status incerto
+serial - two murders + attempts - accused,<10,serial,False,False,True,False,False,False,True,False,False,status incerto
+serial - two murders - + attempts - accused,<10,serial,False,False,True,False,False,False,True,False,False,status incerto
+serial - status in doubt,<10,serial,False,False,True,False,False,False,False,False,False,status incerto
+serial - organizational - drug enterprise - suspected,<10,serial,False,True,True,False,False,False,False,False,False,organizacional
+serial - organizational - accused,<10,serial,False,True,True,False,False,False,False,False,False,organizacional
+serial - team - charges dropped,<10,serial,True,False,True,False,False,False,False,False,False,status incerto
+serial - two murders - + attempts,<10,serial,False,False,False,False,False,False,True,True,True,incluído
+serial - acquitted,<10,serial,False,False,True,False,False,False,False,False,False,status incerto
+(vazio),<10,outro,False,False,False,False,False,False,False,False,False,outro/vazio
+two murders + one attempt,<10,outro,False,False,False,False,False,False,True,False,False,outro/vazio
+serial - two murders - accomplice,<10,serial,True,False,False,False,False,False,True,False,True,equipe (só na proposta principal)
+serial - organizational - suspected,<10,serial,False,True,True,False,False,False,False,False,False,organizacional
+serial - two events + attempts - accused,<10,serial,False,False,True,False,False,False,True,False,False,status incerto
+serial - organizational - state,<10,serial,False,True,False,False,False,False,False,False,False,organizacional
+serial - organizational - government,<10,serial,False,True,False,False,False,False,False,False,False,organizacional
+serial - euthanasia,<10,serial,False,False,False,False,False,True,False,False,False,não executor/eutanásia
+serial - organizational - cult - two murders,<10,serial,False,True,False,False,False,False,True,False,False,organizacional
+serial - two murders - hired others,<10,serial,False,False,False,True,False,False,True,False,False,não executor/eutanásia
+spree - accused,<10,spree,False,False,True,False,False,False,False,False,False,spree
+serial two murders + attempts - team,<10,serial,True,False,False,False,False,False,True,False,True,equipe (só na proposta principal)
+serial - two murders plus attempts,<10,serial,False,False,False,False,False,False,True,True,True,incluído
+serial - suspected - acquitted,<10,serial,False,False,True,False,False,False,False,False,False,status incerto
+serial - two murders - ordered others,<10,serial,False,False,False,True,False,False,True,False,False,não executor/eutanásia
+serial - organizational - two murders,<10,serial,False,True,False,False,False,False,True,False,False,organizacional
+spree - two murders + attempts,<10,spree,False,False,False,False,False,False,True,False,False,spree
+serial - two murders - suspected of others,<10,serial,False,False,True,False,False,False,True,False,False,status incerto

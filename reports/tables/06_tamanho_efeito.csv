@@ -1,0 +1,24 @@
+bloco,característica,casos com informação,medida,efeito
+contexto,Autoras mulheres,3446,V de Cramér,0.574
+vítimas,Sexo das vítimas,3372,V de Cramér,0.351
+tipologias,Aamodt,3266,V de Cramér,0.346
+contexto,Crimes nos EUA,3446,V de Cramér,0.341
+vítimas,Tipo de vítima,3082,V de Cramér,0.293
+biografia e carreira,Abuso de drogas,744,V de Cramér,0.276
+biografia e carreira,Casado(a),2364,V de Cramér,0.262
+biografia e carreira,Abuso de álcool,620,V de Cramér,0.259
+tipologias,organizado/desorganizado,1236,V de Cramér,0.258
+biografia e carreira,Prisão anterior,1821,V de Cramér,0.24
+biografia e carreira,Abuso na infância,668,V de Cramér,0.213
+biografia e carreira,Tríade de Macdonald,298,V de Cramér,0.196
+vítimas,Vítima criança,3407,V de Cramér,0.186
+biografia e carreira,Doença mental,854,V de Cramér,0.182
+biografia e carreira,Serviço militar,2030,V de Cramér,0.171
+vítimas,Vítima adolescente,3200,V de Cramér,0.148
+biografia e carreira,Internação psiquiátrica,1484,V de Cramér,0.142
+contexto,Primeiro crime antes de 1990,3397,V de Cramér,0.13
+biografia e carreira,Idade no 1º homicídio,3348,épsilon²,0.051
+biografia e carreira,Anos de estudo,665,épsilon²,0.043
+biografia e carreira,Duração da série (anos),3394,épsilon²,0.039
+biografia e carreira,Nº de vítimas,2883,épsilon²,0.024
+biografia e carreira,QI,258,épsilon²,0.021

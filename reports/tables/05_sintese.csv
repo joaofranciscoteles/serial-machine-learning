@@ -1,0 +1,14 @@
+teste,valor
+silhueta: dados reais vs embaralhados,0.37 vs 0.04
+bootstrap Ward (ARI médio),0.77
+bootstrap K-medoids (ARI médio),0.92
+"grupos estáveis (Jaccard ≥ 0,75)",5 de 7
+"replicação, metades aleatórias (ARI)",0.70
+"replicação, antes de 1990 → 1990 ou depois (ARI)",0.65
+"replicação, 1990 ou depois → antes de 1990 (ARI)",0.67
+"replicação, EUA → fora dos EUA (ARI)",0.59
+"replicação, fora dos EUA → EUA (ARI)",0.60
+"sensibilidade, local do crime (ARI)",0.64
+"sensibilidade, limite de 40% (ARI)",0.78
+"sensibilidade, casos em equipe (ARI)",0.78
+"sensibilidade, casos completos (ARI)",0.64
